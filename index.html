@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Household Refill</title>
+<style>
+  body{font-family:-apple-system,Roboto,Helvetica,Arial,sans-serif;margin:0;display:flex;
+       align-items:center;justify-content:center;min-height:90vh;background:#f6f7f9;color:#1d2433}
+  .card{background:#fff;border-radius:16px;padding:32px 28px;text-align:center;
+        box-shadow:0 2px 12px rgba(0,0,0,.08);max-width:340px;width:85%}
+  .big{font-size:26px;font-weight:600;margin:8px 0}
+  .small{font-size:15px;color:#5b6475}
+  .ok{color:#1a7f37}
+  .bad{color:#b42318}
+  button{margin-top:16px;font-size:16px;padding:10px 18px;border-radius:10px;border:1px solid #ccd;background:#fff}
+</style>
+</head>
+<body>
+<div class="card">
+  <noscript>
+    <div class="big">Turn on JavaScript</div>
+    <div class="small">This page needs JavaScript to send the request. Open the link in Safari or Chrome.</div>
+  </noscript>
+  <div id="msg" class="big">Requesting…</div>
+  <div id="sub" class="small">One moment.</div>
+  <button id="retry" type="button" hidden>Try again</button>
+</div>
+<script>
+(function () {
+  var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyRIZnjma34dzEUSvb18xS5lUlRshSXJvggrxjfeih8BipNpwIpPXvXhYmP6w60tgLvAA/exec';
+  var TOKEN_RE = /^[A-Za-z0-9_-]{20,64}$/;
+  var msg = document.getElementById('msg'), sub = document.getElementById('sub'),
+      retry = document.getElementById('retry');
+  function show(big, small, cls, canRetry) {
+    msg.textContent = big; msg.className = 'big' + (cls ? ' ' + cls : '');
+    sub.textContent = small; retry.hidden = !canRetry;
+  }
+  function readToken() {
+    var h = (location.hash || '').replace(/^#/, '');
+    var parts = h.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('=');
+      if (kv[0] === 't') return decodeURIComponent(kv.slice(1).join('=') || '');
+    }
+    return '';
+  }
+  function handle(r) {
+    var name = (r && r.name) ? String(r.name) : 'Item';
+    var st = r && r.status;
+    if (st === 'logged') show(name + ' requested \u2713', 'Thanks! It will be added to the cart.', 'ok');
+    else if (st === 'already') show('Already on tonight\u2019s list', name + ' was already requested. No need to scan again.', 'ok');
+    else if (st === 'invalid') show('Link not recognized', 'This sticker is not active.', 'bad');
+    else if (st === 'busy') show('Try again in a minute', 'The list is busy right now.', '', true);
+    else show('Something went wrong, try again', 'Please scan the sticker again.', 'bad', true);
+  }
+  function send(token) {
+    show('Requesting\u2026', 'One moment.');
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch(EXEC_URL + '?api=1&t=' + encodeURIComponent(token), {
+      method: 'GET', credentials: 'omit', redirect: 'follow', cache: 'no-store',
+      referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (r) { clearTimeout(timer); handle(r); })
+      .catch(function () { clearTimeout(timer); handle(null); });
+  }
+  var token = readToken();
+  if (!TOKEN_RE.test(token)) { show('Link not recognized', 'This sticker is not active.', 'bad'); return; }
+  retry.onclick = function () { send(token); };
+  // Wait ~1s: link previews don't run JS, so they never log a request.
+  setTimeout(function () { send(token); }, 1000);
+})();
+</script>
+</body>
+</html>
