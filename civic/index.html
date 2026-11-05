@@ -371,6 +371,43 @@
       margin-bottom: 6px;
     }
 
+
+    /* Spare parts */
+    .parts-grid { display: grid; gap: 8px; }
+    .part {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .part .cat {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .part h3 {
+      margin: 0 0 3px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .part .val {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .part .src {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--faint);
+    }
+    .part.pending .val { color: var(--muted); font-weight: 500; }
+
     /* Footer */
     .foot {
       margin-top: 8px;
@@ -499,6 +536,66 @@
       </div>
     </section>
 
+
+    <section class="section" aria-labelledby="parts-title">
+      <div class="section-head">
+        <h2 class="section-title" id="parts-title">Spare Parts and Fluids</h2>
+        <span class="section-count">Civic only · reference</span>
+      </div>
+      <div class="parts-grid">
+        <div class="part">
+          <span class="cat">Wipers</span>
+          <h3>Driver blade</h3>
+          <p class="val">26 in</p>
+          <p class="src">Confirmed · replaced Nov 3, 2026</p>
+        </div>
+        <div class="part">
+          <span class="cat">Wipers</span>
+          <h3>Passenger blade</h3>
+          <p class="val">18 in</p>
+          <p class="src">Confirmed · replaced Nov 3, 2026</p>
+        </div>
+        <div class="part">
+          <span class="cat">Wipers</span>
+          <h3>Rear blade</h3>
+          <p class="val">14 in (356 mm)</p>
+          <p class="src">Confirmed by Ivan Nov 5, 2026</p>
+        </div>
+        <div class="part">
+          <span class="cat">Oil</span>
+          <h3>Viscosity / type in use</h3>
+          <p class="val">0W-20 full synthetic</p>
+          <p class="src">Shop sticker · brand unknown</p>
+        </div>
+        <div class="part pending">
+          <span class="cat">Oil</span>
+          <h3>Oil capacity</h3>
+          <p class="val">Not yet confirmed</p>
+        </div>
+        <div class="part pending">
+          <span class="cat">Oil</span>
+          <h3>Oil filter part #</h3>
+          <p class="val">Not yet confirmed</p>
+        </div>
+        <div class="part pending">
+          <span class="cat">Tires</span>
+          <h3>Size / brand</h3>
+          <p class="val">Not yet confirmed</p>
+        </div>
+        <div class="part pending">
+          <span class="cat">Tires</span>
+          <h3>Cold pressure (door-jamb)</h3>
+          <p class="val">Not yet confirmed</p>
+        </div>
+        <div class="part pending">
+          <span class="cat">Other fluids</span>
+          <h3>CVT / coolant / brake fluid</h3>
+          <p class="val">Not yet confirmed</p>
+          <p class="src">Confirm from owner&rsquo;s manual · do not guess</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="history-title">
       <div class="section-head">
         <h2 class="section-title" id="history-title">Service timeline</h2>
@@ -518,7 +615,7 @@
         <li class="event">
           <span class="date-chip">Nov 3, 2026</span>
           <h3>All 3 wiper blades replaced</h3>
-          <p class="note">26 in / 18 in / rear TBD · mileage not recorded</p>
+          <p class="note">26 in / 18 in / rear 14 in (356 mm) · mileage not recorded</p>
         </li>
         <li class="event est">
           <span class="date-chip">~Oct 10, 2026</span>
@@ -540,7 +637,7 @@
 
     <footer class="foot">
       <p class="nfc">Write this URL to an NFC tag on the car so a phone tap opens this page.</p>
-      <p class="data-note">From Ivan's Home &amp; Vehicle Maintenance Tracker · snapshot Nov 5, 2026 · not live-synced yet</p>
+      <p class="data-note">From Ivan's Home &amp; Vehicle Maintenance Tracker · snapshot Nov 5, 2026 (incl. Spare Parts and Fluids) · not live-synced yet</p>
     </footer>
   </div>
 </body>
