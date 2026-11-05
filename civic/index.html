@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Service history for Ivan Ortiz's 2017 Honda Civic Hatchback LX">
+  <title>2017 Honda Civic Hatchback · Service</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-elev: #121a2b;
+      --bg-card: #162033;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e8eef9;
+      --muted: #94a3b8;
+      --faint: #64748b;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.12);
+      --good: #34d399;
+      --good-dim: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-dim: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-dim: rgba(248, 113, 113, 0.12);
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --max: 440px;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(800px 400px at 100% 20%, rgba(52, 211, 153, 0.06), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    /* Sticky header */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 18, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -16px 18px;
+      padding: 12px 16px 14px;
+    }
+    .top-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 2px;
+    }
+    .car-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .owner {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .miles-pill {
+      flex-shrink: 0;
+      text-align: right;
+      background: var(--accent-dim);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 8px 10px;
+      min-width: 108px;
+    }
+    .miles-pill .label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .miles-pill .value {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .miles-pill .asof {
+      display: block;
+      font-size: 10px;
+      color: var(--faint);
+      margin-top: 2px;
+    }
+
+    /* Hero meta */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .meta {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .meta.full { grid-column: 1 / -1; }
+    .meta .k {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 3px;
+    }
+    .meta .v {
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Status cards */
+    .status-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 390px) {
+      .status-row { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card.accent {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.16), var(--bg-card) 55%);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    .card.good {
+      background: linear-gradient(160deg, rgba(52, 211, 153, 0.14), var(--bg-card) 55%);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+    .card-label {
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .card-sub {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .oil-ring {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background:
+        conic-gradient(var(--good) 0 80%, rgba(148, 163, 184, 0.18) 80% 100%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .ring::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: var(--bg-card);
+    }
+    .ring span {
+      position: relative;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .minder {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--good);
+      background: var(--good-dim);
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+
+    /* Sections */
+    .section { margin-bottom: 26px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-count {
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    /* Upcoming list */
+    .due-list { display: grid; gap: 8px; }
+    .due {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .due-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 8px;
+      padding: 6px 8px;
+      white-space: nowrap;
+    }
+    .due-badge.soon { color: var(--accent); background: var(--accent-dim); }
+    .due-badge.ok { color: var(--muted); background: rgba(148, 163, 184, 0.12); }
+    .due-badge.look { color: var(--warn); background: var(--warn-dim); }
+    .due h3 {
+      margin: 0 0 3px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .due p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 2px;
+      border-left: 2px solid rgba(148, 163, 184, 0.18);
+    }
+    .event {
+      position: relative;
+      padding: 0 0 16px 16px;
+    }
+    .event:last-child { padding-bottom: 0; }
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    .event.est::before {
+      background: var(--muted);
+      box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.12);
+    }
+    .date-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border-radius: 999px;
+      padding: 3px 9px;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .event.est .date-chip {
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.12);
+    }
+    .event h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .event .note {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Needs a look */
+    .look-grid { display: grid; gap: 8px; }
+    .look {
+      background: var(--bg-elev);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .look h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .look p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--warn);
+      background: var(--warn-dim);
+      border-radius: 999px;
+      padding: 3px 8px;
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .foot {
+      margin-top: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--faint);
+      text-align: center;
+    }
+    .foot .nfc {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .foot .data-note { margin: 0; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="top-inner">
+        <div>
+          <p class="eyebrow">Service history</p>
+          <h1 class="car-name">2017 Honda Civic Hatchback LX</h1>
+          <p class="owner">Ivan Ortiz</p>
+        </div>
+        <div class="miles-pill" aria-label="Current odometer">
+          <span class="label">Odometer</span>
+          <span class="value">196,254</span>
+          <span class="asof">mi · Nov 4, 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="meta-grid" aria-label="Vehicle details">
+      <div class="meta">
+        <span class="k">Engine</span>
+        <span class="v">1.5L turbo (L15BA), CVT</span>
+      </div>
+      <div class="meta">
+        <span class="k">Plate</span>
+        <span class="v">FES-6016 · NC</span>
+      </div>
+      <div class="meta full">
+        <span class="k">VIN</span>
+        <span class="v">SHHFK7H24HU229408</span>
+      </div>
+    </section>
+
+    <section class="status-row" aria-label="Current status">
+      <article class="card accent">
+        <p class="card-label">Next oil change</p>
+        <h2 class="card-title">Jan 4, 2027</h2>
+        <p class="card-sub">or 200,011 mi · or Minder 15%<br>Spec: <strong>0W-20</strong> full synthetic</p>
+      </article>
+      <article class="card good">
+        <p class="card-label">Oil life</p>
+        <div class="oil-ring">
+          <div class="ring" aria-hidden="true"><span>80%</span></div>
+          <div>
+            <h2 class="card-title" style="font-size:18px;">Healthy</h2>
+            <span class="minder">Minder A</span>
+            <p class="card-sub" style="margin-top:6px;">as of Nov 4, 2026</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="upcoming-title">
+      <div class="section-head">
+        <h2 class="section-title" id="upcoming-title">Coming up</h2>
+        <span class="section-count">4 scheduled</span>
+      </div>
+      <div class="due-list">
+        <div class="due">
+          <span class="due-badge soon">Oil</span>
+          <div>
+            <h3>Oil &amp; filter</h3>
+            <p>Jan 4, 2027 · or 200,011 mi · or Minder 15% · 0W-20 FS</p>
+          </div>
+        </div>
+        <div class="due">
+          <span class="due-badge ok">May</span>
+          <div>
+            <h3>Wiper inspect</h3>
+            <p>May 3, 2027</p>
+          </div>
+        </div>
+        <div class="due">
+          <span class="due-badge ok">Recalls</span>
+          <div>
+            <h3>Recalls recheck</h3>
+            <p>May 4, 2027 · NHTSA</p>
+          </div>
+        </div>
+        <div class="due">
+          <span class="due-badge ok">Nov</span>
+          <div>
+            <h3>Wiper replace</h3>
+            <p>Nov 3, 2027</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="look-title">
+      <div class="section-head">
+        <h2 class="section-title" id="look-title">Needs a look</h2>
+        <span class="section-count">2 items</span>
+      </div>
+      <div class="look-grid">
+        <div class="look">
+          <span class="tag">Inspect</span>
+          <h3>Brake pads / rotors</h3>
+          <p>Axle unknown · suspected / planned, not confirmed</p>
+        </div>
+        <div class="look">
+          <span class="tag">Inspect</span>
+          <h3>Driver-side lower control arm</h3>
+          <p>If replaced, re-align after</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="history-title">
+      <div class="section-head">
+        <h2 class="section-title" id="history-title">Service timeline</h2>
+        <span class="section-count">newest first</span>
+      </div>
+      <ol class="timeline">
+        <li class="event">
+          <span class="date-chip">Nov 4, 2026</span>
+          <h3>Odometer recorded</h3>
+          <p class="note">196,254 mi · oil life 80%</p>
+        </li>
+        <li class="event">
+          <span class="date-chip">Nov 4, 2026</span>
+          <h3>Open recalls checked (NHTSA)</h3>
+          <p class="note">0 unrepaired</p>
+        </li>
+        <li class="event">
+          <span class="date-chip">Nov 3, 2026</span>
+          <h3>All 3 wiper blades replaced</h3>
+          <p class="note">26 in / 18 in / rear TBD · mileage not recorded</p>
+        </li>
+        <li class="event est">
+          <span class="date-chip">~Oct 10, 2026</span>
+          <h3>New tires + all 4 shocks/struts + alignment</h3>
+          <p class="note">Same job · four-wheel alignment · mileage unknown</p>
+        </li>
+        <li class="event est">
+          <span class="date-chip">~Oct 10, 2026</span>
+          <h3>Spark plugs replaced</h3>
+          <p class="note">Done by Ivan · brand/part unknown</p>
+        </li>
+        <li class="event est">
+          <span class="date-chip">~Oct 2026</span>
+          <h3>Oil &amp; filter</h3>
+          <p class="note">Est. from Strickland Brothers Siler City #047 sticker · receipt needed</p>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="foot">
+      <p class="nfc">Write this URL to an NFC tag on the car so a phone tap opens this page.</p>
+      <p class="data-note">From Ivan's Home &amp; Vehicle Maintenance Tracker · snapshot Nov 5, 2026 · not live-synced yet</p>
+    </footer>
+  </div>
+</body>
+</html>
