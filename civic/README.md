@@ -10,22 +10,28 @@ Once published on GitHub Pages:
 
 ## What's on the page
 
-- Car name, VIN, plate, engine
-- Current odometer + oil life
-- Next oil change + upcoming schedule
-- "Needs a look" inspection items
-- Completed service timeline (newest first)
+Top to bottom:
 
-No insurance, registration, costs, DIY essays, or other vehicles.
+- **Next service** card: next oil change with a live countdown (days, and miles left), oil life bar, odometer, oil spec, and a link to items that need a look
+- **Vehicle info** (collapsed): engine, plate, VIN with a copy button
+- **What's next**: inspection items first, then scheduled items by date
+- **Spare Parts and Fluids**: confirmed specs, with unconfirmed ones collapsed under "specs still to confirm"
+- **Service timeline** (newest first; approximate dates shown with `~` in grey italics)
+
+Light and dark mode follow the phone's setting. No insurance, registration, costs, DIY essays, or other vehicles.
 
 ## Update the data
 
 1. Update Torque's Home & Vehicle Maintenance Tracker (Google Sheet).
-2. Re-export the Civic completed / upcoming rows into `index.html` (status cards, timeline, needs-a-look).
-3. Bump the footer snapshot date.
-4. Commit and push to the `civic-service` GitHub Pages repo (or `gh-pages` / docs branch, whichever hosts this folder).
+2. Re-export the Civic rows into `index.html`:
+   - **Next service card**: title, the `data-days-until` date, `data-odometer` / `data-due-miles` on the miles figure, the fallback text inside both, the sub-line, the oil life % (both the number and `--pct`), and the odometer / oil spec tiles.
+   - **What's next**: one `<li class="row">` per item. Use `dot warn` + an `Inspect` pill for inspection items; `dot` (blue) for the next scheduled item and `dot later` for the rest. Each dated item has a `<small data-days-until="YYYY-MM-DD">` for its countdown. Update the item count and the "N items need a look" link text in the card.
+   - **Spare Parts and Fluids**: confirmed specs go in the top list; anything not confirmed goes in the collapsed list. Update the "N specs still to confirm" count.
+   - **Service timeline**: add new rows at the top; use `class="row hist est"` for approximate dates.
+3. Bump the footer snapshot date and the `data-updated` date (drives "Updated N days ago").
+4. Commit and push to `main` of `household-refill`; GitHub Pages republishes `civic/` automatically.
 
-No build step. Plain HTML + CSS.
+No build step. Plain HTML + CSS, plus a small inline script for the countdowns, "updated" label and VIN copy. Without JavaScript every date and value still shows.
 
 ## NFC tag setup
 
