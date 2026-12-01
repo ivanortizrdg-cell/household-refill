@@ -413,6 +413,35 @@ function say(text,rate){
     u.rate=rate||0.85; u.pitch=1.1; speechSynthesis.speak(u); return true;}catch(e){return false}
 }
 
+/* ---------- recorded voice (ElevenLabs clips in /audio) ---------- */
+var clipCache={}, curSrc=null, playToken=0;
+function loadClip(name){
+  if(clipCache[name])return clipCache[name];
+  var c=audio();
+  clipCache[name]=fetch("audio/"+name+".mp3").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
+    .then(function(buf){return new Promise(function(res,rej){c.decodeAudioData(buf,res,rej)})})
+    .catch(function(){delete clipCache[name];return null});
+  return clipCache[name];
+}
+function stopVoice(){playToken++;if(curSrc){try{curSrc.stop()}catch(e){}curSrc=null}if(canSpeak)speechSynthesis.cancel()}
+function playClip(name,token){
+  return loadClip(name).then(function(buf){
+    if(token!==playToken||state.muted)return false;
+    if(!buf)return false;
+    return new Promise(function(res){var c=audio(),src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);
+      src.onended=function(){if(curSrc===src)curSrc=null;res(true)};curSrc=src;src.start()});
+  });
+}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* play a sequence like ["lead","lead-s","lead"]; fall back to device voice for anything missing */
+function voiceSeq(names,fallbackText){
+  stopVoice(); var tok=playToken, missing=false;
+  return names.reduce(function(p,n,i){return p.then(function(){if(tok!==playToken)return;
+      return (i?wait(450):Promise.resolve()).then(function(){return playClip(n,tok)}).then(function(ok){if(!ok)missing=true})})},Promise.resolve())
+    .then(function(){if(missing&&tok===playToken&&!state.muted)say(fallbackText,0.8)});
+}
+function preloadRound(){g.words.forEach(function(w){loadClip(w[0]);loadClip(w[0]+"-s")})}
+
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -464,7 +493,7 @@ function startRound(level){
   words=shuffle(words);
   g={level:level,words:words,i:0,roundStars:0,perfect:0,newMastered:0};
   $("roundStars").textContent="0";
-  show("game"); nextWord();
+  preloadRound(); show("game"); nextWord();
 }
 function nextWord(){
   var w=g.words[g.i]; g.word=w[0]; g.emoji=w[1]; g.sentence=w[2];
@@ -481,7 +510,7 @@ function nextWord(){
   renderBoard();
   setTimeout(function(){speakWord()},350);
 }
-function speakWord(){ if(!say(g.word,0.75)&&!canSpeak){ $("msg").textContent="Picture hint: "+g.emoji; } capyMood($("gameCapy"),null,"wobble"); }
+function speakWord(){ if(state.muted){$("msg").textContent="Sound is off 🔇 — turn it on to hear the word";return} voiceSeq([g.word],g.word); capyMood($("gameCapy"),null,"wobble"); }
 function renderBoard(){
   var sl=$("slots");sl.innerHTML="";sl.classList.toggle("many",g.word.length>7);
   var firstEmpty=g.slots.findIndex(function(s){return s.tile===null});
@@ -555,9 +584,9 @@ function win(){
   renderBoard(); sfx.yay(); confetti(18);
   capyMood($("gameCapy"),"happy","jump");
   $("msg").textContent=pick(CHEERS)+" "+(earned===2?"⭐⭐":"⭐");
-  setTimeout(function(){say(g.word+"! "+g.word.split("").join(", ")+".",0.8)},250);
+  setTimeout(function(){voiceSeq([g.word],g.word)},300);
   setTimeout(function(){
-    g.i++; if(g.i>=ROUND)endRound(); else nextWord();
+    stopVoice(); g.i++; if(g.i>=ROUND)endRound(); else nextWord();
   },2300);
 }
 function endRound(){
@@ -575,22 +604,23 @@ function endRound(){
     if(nx){un.hidden=false;un.textContent=(nx.need-state.stars)+" more ⭐ to unlock "+nx.emo+" "+nx.name}else un.hidden=true}
   $("springCapy").innerHTML=springSVG();
   show("end"); sfx.win(); confetti(40);
-  setTimeout(function(){say($("endTitle").textContent+" You earned "+g.roundStars+" stars!",0.9)},300);
+
   renderCapys();
 }
 
 /* ---------- wiring ---------- */
 document.querySelectorAll(".level").forEach(function(b){b.addEventListener("click",function(){startRound(+b.dataset.level)})});
 $("sayBtn").addEventListener("click",function(){audio();speakWord()});
-$("sentenceBtn").addEventListener("click",function(){if(!say(g.word+". "+g.sentence+" "+g.word+".",0.82))$("msg").textContent=g.sentence.replace(new RegExp(g.word,"i"),"____")});
+$("sentenceBtn").addEventListener("click",function(){audio();if(state.muted){$("msg").textContent=g.sentence.replace(new RegExp(g.word,"i"),"____");return}
+  voiceSeq([g.word,g.word+"-s",g.word],g.word+". "+g.sentence+" "+g.word+".")});
 $("hintBtn").addEventListener("click",hint);
 $("clearBtn").addEventListener("click",undo);
-$("homeBtn").addEventListener("click",function(){if(canSpeak)speechSynthesis.cancel();renderCapys();show("home")});
+$("homeBtn").addEventListener("click",function(){stopVoice();renderCapys();show("home")});
 $("toHomeBtn").addEventListener("click",function(){renderCapys();show("home")});
 $("againBtn").addEventListener("click",function(){startRound(g.level)});
-$("muteBtn").addEventListener("click",function(){state.muted=!state.muted;save("muted",state.muted);updateMute();if(state.muted&&canSpeak)speechSynthesis.cancel();else sfx.pop()});
+$("muteBtn").addEventListener("click",function(){state.muted=!state.muted;save("muted",state.muted);updateMute();if(state.muted)stopVoice();else sfx.pop()});
 $("homeCapy").addEventListener("click",function(){audio();capyMood($("homeCapy"),"happy","jump");sfx.yay();
-  var lines=["Let's spell together!","I love oranges! 🍊","Pick a level to play!","You're doing great!"];var l=pick(lines);$("homeSpeech").textContent=l;say(l.replace(/[^\w\s!'.,?]/g,""),1)});
+  var lines=["Let's spell together!","I love oranges! 🍊","Pick a level to play!","You're doing great!"];var l=pick(lines);$("homeSpeech").textContent=l});
 document.addEventListener("keydown",function(e){
   if(!$("game").classList.contains("active")||!g)return;
   if(e.key==="Backspace"){e.preventDefault();undo();return}
