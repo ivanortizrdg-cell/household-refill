@@ -405,7 +405,7 @@ body.has-tabs .app{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .acc-btn .cname{font-size:13px;font-weight:600;color:#4a2a14;line-height:1.1}
 .acc-btn.cloth.locked img{filter:grayscale(.4);opacity:.7}
 .cloths .acc-btn{aspect-ratio:auto}
-.scene-inner.cl .bubble{left:63.5%;top:16.5%;width:28%;height:23%;font-size:clamp(12px,3.5vw,24px)}
+.scene-inner.cl .bubble{font-size:clamp(13px,3.7vw,26px)}
 /* end extras */
 .end-extra{margin-top:12px;display:grid;gap:10px}
 .end-extra .line{background:#f7f2df;border-radius:16px;padding:10px 14px;font-size:19px;font-weight:500}
@@ -777,7 +777,8 @@ var POSES={plain:{l:[527,120],r:[715,80]}, sleepy:{l:[495,160],r:[680,125]}, thi
 var ART_W=1536, ART_H=1024;
 /* clothes: full paintings of Bely wearing each outfit (served from R2 under /clothes/) */
 var CLOTHES=[{id:"raincoat",name:"Raincoat",need:5},{id:"beeshirt",name:"Bee shirt",need:12},{id:"overalls",name:"Overalls",need:25},{id:"painter",name:"Painter apron",need:30},{id:"pajamas",name:"Pajamas",need:45},{id:"explorer",name:"Explorer vest",need:60},{id:"picnic",name:"Picnic dress",need:70},{id:"sweater",name:"Cozy sweater",need:90},{id:"wizard",name:"Star cape",need:100},{id:"cape",name:"Royal cape",need:120}];
-POSES.c_wizard={s:1.4,l:[656, 69],r:[880, 56]};POSES.c_painter={s:1.4,l:[656, 67],r:[879, 56]};POSES.c_raincoat={s:1.4,l:[681, 62],r:[862, 51]};POSES.c_beeshirt={s:1.4,l:[682, 61],r:[863, 48]};POSES.c_overalls={s:1.4,l:[676, 75],r:[866, 62]};POSES.c_pajamas={s:1.4,l:[678, 75],r:[868, 63]};POSES.c_cape={s:1.4,l:[686, 40],r:[858, 36]};POSES.c_explorer={s:1.4,l:[681, 41],r:[854, 35]};POSES.c_picnic={s:1.4,l:[687, 75],r:[858, 69]};POSES.c_sweater={s:1.4,l:[682, 77],r:[851, 71]};
+
+POSES.c_raincoat={s:1.35,l:[433, 130],r:[619, 93],b:[59.0, 18.2, 27.7, 22.7]};POSES.c_beeshirt={s:1.35,l:[390, 129],r:[612, 92],b:[59.5, 18.0, 33.0, 22.6]};POSES.c_overalls={s:1.35,l:[446, 128],r:[634, 116],b:[59.8, 18.1, 30.5, 23.0]};POSES.c_painter={s:1.35,l:[555, 130],r:[743, 120],b:[64.1, 18.3, 29.7, 22.8]};POSES.c_pajamas={s:1.35,l:[419, 133],r:[615, 96],b:[63.6, 18.6, 30.0, 22.8]};POSES.c_explorer={s:1.35,l:[410, 133],r:[614, 96],b:[59.1, 18.5, 33.3, 22.9]};POSES.c_picnic={s:1.35,l:[400, 120],r:[587, 92],b:[60.0, 18.5, 33.0, 22.8]};POSES.c_sweater={s:1.35,l:[369, 120],r:[543, 112],b:[53.0, 18.6, 32.5, 26.3]};POSES.c_wizard={s:1.35,l:[387, 133],r:[611, 96],b:[59.5, 18.6, 33.2, 22.9]};POSES.c_cape={s:1.35,l:[425, 137],r:[597, 132],b:[56.5, 17.2, 30.3, 24.1]};
 function clothById(id){for(var i=0;i<CLOTHES.length;i++)if(CLOTHES[i].id===id)return CLOTHES[i];return null}
 function accById(id){for(var i=0;i<ACCS.length;i++)if(ACCS[i].id===id)return ACCS[i];return ACCS[0]}
 
@@ -879,14 +880,16 @@ function sceneHTML(bubbleText,pose,withVideo){
   pose=pose||"plain";
   var k=realPose(pose);
   return '<div class="scene-inner'+(k.indexOf("c_")===0?" cl":"")+'" data-pose="'+pose+'" data-k="'+k+'"><img class="bg" src="'+poseSrc(k)+'" alt="" draggable="false">'+(withVideo?videoHTML(pose):"")+accLayerHTML(k)+ambientHTML()+
-    (bubbleText?'<div class="bubble">'+bubbleText+'</div>':'')+'</div>';
+    (bubbleText?'<div class="bubble"'+bubbleStyle(k)+'>'+bubbleText+'</div>':'')+'</div>';
 }
+function bubbleStyle(k){var b=POSES[k]&&POSES[k].b;return b?' style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%"':''}
 /* swap Bely's pose (and redraw her outfit for it) with a soft crossfade */
 function setPose(card,pose,force){
   var inner=card&&card.querySelector(".scene-inner"); if(!inner)return;
   var k=realPose(pose);
   if(inner.dataset.pose===pose&&inner.dataset.k===k&&!force)return;
   inner.dataset.pose=pose; inner.dataset.k=k; inner.classList.toggle("cl",k.indexOf("c_")===0);
+  var bub=inner.querySelector(".bubble"); if(bub){var bb=POSES[k]&&POSES[k].b; bub.style.cssText=bb?"left:"+bb[0]+"%;top:"+bb[1]+"%;width:"+bb[2]+"%;height:"+bb[3]+"%":""}
   var amb=inner.querySelector(".amb"), olds=[].slice.call(inner.children).filter(function(c){return c.classList.contains("bg")||c.classList.contains("accl")});
   var bg=document.createElement("img");bg.className="bg"+(RM?"":" fadein");bg.alt="";bg.draggable=false;bg.src=poseSrc(k);
   var tmp=document.createElement("div");tmp.innerHTML=accLayerHTML(k);var accl=tmp.firstChild;if(!RM)accl.classList.add("fadein");
