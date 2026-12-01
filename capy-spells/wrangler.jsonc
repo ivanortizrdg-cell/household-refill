@@ -1,6 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "capy-spells",
+  "name": "giraffe-spells",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public" }
+  "workers_dev": true,
+  "rules": [
+    { "type": "Data", "globs": ["**/*.mp3", "**/*.jpg", "**/*.png"], "fallthrough": false },
+    { "type": "Text", "globs": ["**/*.html", "**/*.webmanifest"], "fallthrough": false }
+  ]
 }
