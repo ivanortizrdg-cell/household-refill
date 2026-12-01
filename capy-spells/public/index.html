@@ -79,7 +79,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
   text-shadow:0 3px 0 rgba(255,255,255,.9)}
 .subtitle{font-size:clamp(19px,5vw,25px);font-weight:500;color:var(--ink);margin:10px 0 18px;text-align:center}
 .start{width:100%;margin-top:20px;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 16px;border-radius:30px;
-  background:linear-gradient(180deg,var(--orange),var(--orange2));color:var(--ink);font-weight:700;font-size:clamp(28px,7.6vw,40px);
+  background:linear-gradient(180deg,var(--orange),var(--orange2));color:var(--ink);font-weight:700;font-size:clamp(25px,6.8vw,38px);
   box-shadow:0 6px 0 var(--orange-edge),0 12px 24px rgba(217,115,31,.25);transition:transform .08s}
 .start:active{transform:translateY(5px);box-shadow:0 1px 0 var(--orange-edge)}
 .start .bee{font-size:1.4em;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.08))}
@@ -352,11 +352,11 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
     <h1 class="title">Bely’s Spelling Bee</h1>
     <p class="subtitle">Get ready for the big day with Bely!</p>
     <div class="scene-card" id="homeCapy" role="img" aria-label="Bely the giraffe in a sunny meadow"></div>
-    <button class="start" id="startBtn"><span class="bee" aria-hidden="true">🧩</span><span class="lbl">Build It<span class="sub">Learn each word with letter tiles</span></span>
+    <button class="start" id="startBtn"><span class="bee" aria-hidden="true">🧩</span><span class="lbl">Letter Puzzle<span class="sub">Snap the letters into place!</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="start alt" id="beeBtn"><span class="bee" aria-hidden="true">⌨️</span><span class="lbl">Spell It<span class="sub">Type it from memory, no tiles</span></span>
+    <button class="start alt" id="beeBtn"><span class="bee" aria-hidden="true">✏️</span><span class="lbl">Spell It Myself<span class="sub">No tiles! Type it all by yourself!</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="start alt" id="mockBtn"><span class="bee" aria-hidden="true">🏆</span><span class="lbl">Bee Challenge<span class="sub" id="mockSub">3 hearts · real spelling bee rules</span></span>
+    <button class="start alt" id="mockBtn"><span class="bee" aria-hidden="true">🏆</span><span class="lbl">Bee Challenge<span class="sub" id="mockSub">❤️❤️❤️ How far can you go?</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="countdown" id="countdown" hidden></div>
     <div class="progress-card">
@@ -464,7 +464,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
         <h3>Spelling bee</h3>
         <div class="field"><label for="kidName">Speller’s name (for the certificate)</label><input id="kidName" maxlength="24" autocomplete="off" placeholder="First name"></div>
         <div class="field"><label for="beeDate">Bee date</label><input type="date" id="beeDate"></div>
-        <div class="field"><label for="picsChk">Show picture clues in Spell It</label><input type="checkbox" id="picsChk" class="chk"></div>
+        <div class="field"><label for="picsChk">Show picture clues in Spell It Myself</label><input type="checkbox" id="picsChk" class="chk"></div>
         <div class="field"><label for="goalSel">Words per day for a sticker</label>
           <select id="goalSel"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
       </div>
@@ -795,7 +795,7 @@ function renderCapys(){
   $("todayMeter").style.width=Math.min(100,n/state.goal*100)+"%";
   var sk=streak(), gotToday=state.stickers.some(function(x){return x.d===dayStr()});
   $("streakTxt").textContent=gotToday?("🔥 "+sk+"-day streak · sticker earned!"):sk?("🔥 "+sk+"-day streak"):"Practice today to start a streak!";
-  var mb=load("mockBest",0); $("mockSub").textContent=mb?("3 hearts · your best: "+mb+(mb===1?" word":" words")):"3 hearts · real spelling bee rules";
+  var mb=load("mockBest",0); $("mockSub").textContent=mb?("❤️❤️❤️ Beat your best: "+mb+(mb===1?" word!":" words!")):"❤️❤️❤️ How far can you go?";
   renderCountdown(); renderAccs();
 }
 function renderCountdown(){
@@ -1216,7 +1216,7 @@ $("beeBtn").addEventListener("click",function(){startRound("bee")});
 $("mockBtn").addEventListener("click",function(){startRound("mock")});
 $("beeFix").addEventListener("click",startFix);
 $("beeRestart").addEventListener("click",function(){if(!g||g.done)return;g.typed="";g.restartUsed=true;sfx.back();$("msg").textContent="Starting over. Take your time!";renderBee()});
-$("picsChk").addEventListener("change",function(){state.pics=this.checked;save("pics",state.pics);toast(state.pics?"Picture clues on in Spell It":"Picture clues off, like the real bee")});
+$("picsChk").addEventListener("change",function(){state.pics=this.checked;save("pics",state.pics);toast(state.pics?"Picture clues on in Spell It Myself":"Picture clues off, like the real bee")});
 $("kidName").addEventListener("change",function(){state.kidName=this.value.trim().slice(0,24);save("kidName",state.kidName);toast(state.kidName?"Name saved":"Name cleared")});
 $("trickyBtn").addEventListener("click",function(){startRound("tiles",true)});
 $("stickersBtn").addEventListener("click",openStickers);
