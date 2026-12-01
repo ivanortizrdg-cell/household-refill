@@ -697,7 +697,7 @@ var LEVELS = [
 ];
 var BEE_WORDS=LEVELS[0];
 /* painted picture clues (stored in R2 under /words/); words not listed here use their emoji */
-var WORD_PICS={illness:1,lead:1,groan:1,sloth:1,knit:1};
+var WORD_PICS={}; BEE_WORDS.forEach(function(w){WORD_PICS[w[0]]=1});
 var ROUND=10, EXTRA=3;
 
 var ACCS = [
