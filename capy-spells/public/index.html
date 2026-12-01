@@ -150,6 +150,84 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 .unlock img{height:40px}
 .end-actions{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
 
+/* home extras */
+.start.alt{background:var(--card);border:2px solid var(--leafedge);box-shadow:0 6px 0 var(--leafedge),0 12px 24px rgba(120,80,40,.08);margin-top:14px;font-size:clamp(24px,6.6vw,34px);padding-block:12px}
+.start.alt:active{box-shadow:0 1px 0 var(--leafedge)}
+.start .sub{display:block;font-size:clamp(14px,3.8vw,17px);font-weight:500;color:var(--ink-soft);margin-top:2px}
+.countdown{margin-top:16px;width:100%;background:#fde8c6;border-radius:18px;padding:12px 16px;font-weight:600;font-size:clamp(18px,4.8vw,22px);text-align:center}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;font-size:clamp(16px,4.3vw,19px)}
+.linkbtn{font-weight:600;color:#b85d14;padding:6px 2px;font-size:inherit}
+.streak{font-weight:600}
+.footer{margin-top:26px;display:flex;justify-content:center;width:100%}
+.parent-link{color:var(--ink-soft);font-size:16px;font-weight:500;text-decoration:underline;padding:12px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+[hidden]{display:none!important}
+/* bee mode */
+#game.bee .stage{margin-top:6px}
+#game.bee .game-capy{width:min(21vw,150px)}
+#game.bee .prompt{padding:10px 12px}
+#game.bee .prompt .pic{font-size:clamp(42px,11vw,80px)}
+#game.bee .hear-row{margin-top:12px}
+.bee-area{width:100%;display:none;flex-direction:column;align-items:center}
+#game.bee .bee-area{display:flex}
+#game.bee .slots,#game.bee .tray,#game.bee .tools{display:none}
+.typed{min-height:60px;min-width:70%;margin:12px 0 2px;padding:6px 14px;border-bottom:4px solid #e2cfaf;font-size:clamp(30px,9vw,56px);font-weight:600;
+  letter-spacing:.06em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;overflow-wrap:anywhere}
+.typed .ph{color:#c7b08f;font-size:.5em;letter-spacing:0;font-weight:500}
+.caret{display:inline-block;width:3px;height:.9em;background:var(--orange2);margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.typed.ok{color:#3f7a26;border-color:var(--good)}
+.typed.no{color:#b2452f;border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:3px}
+.answer{margin-top:10px;text-align:center;font-size:clamp(17px,4.6vw,21px);color:var(--ink-soft)}
+.answer .word{display:block;font-size:clamp(34px,10vw,52px);font-weight:700;color:var(--ink);letter-spacing:.06em}
+.answer .x{color:#c0452c;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.kb{width:100%;max-width:660px;margin-top:12px;display:flex;flex-direction:column;gap:clamp(6px,1.6vw,10px)}
+.kb .r{display:flex;gap:clamp(4px,1.2vw,8px);justify-content:center}
+.key{flex:1 1 0;max-width:60px;height:clamp(46px,11.5vw,64px);border-radius:12px;background:var(--tile);border:2px solid var(--tile-edge);
+  box-shadow:0 4px 0 var(--tile-edge);font-size:clamp(22px,6vw,30px);font-weight:600;display:grid;place-items:center}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tile-edge)}
+.key.wide{max-width:none;flex:1.7 1 0;font-size:clamp(20px,5vw,26px)}
+.kb.off{display:none}
+.bee-actions{display:flex;gap:12px;justify-content:center;margin-top:14px;width:100%}
+.bee-actions .btn{min-width:min(100%,260px);justify-content:center}
+
+/* end extras */
+.end-extra{margin-top:12px;display:grid;gap:10px}
+.end-extra .line{background:#f7f2df;border-radius:16px;padding:10px 14px;font-size:19px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.chip{display:inline-block;background:#fbe5dd;color:#8a3a26;border-radius:999px;padding:4px 12px;font-weight:600;font-size:17px}
+
+/* sticker book + parent */
+.page-title{font-size:clamp(34px,9vw,48px);font-weight:700;margin:8px 0 2px;color:var(--title);line-height:1.05;text-align:center}
+.stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:14px}
+.stat{background:var(--card);border-radius:18px;padding:12px 6px;text-align:center;box-shadow:0 4px 0 var(--card-edge)}
+.stat b{display:block;font-size:clamp(26px,7vw,34px);line-height:1.1}
+.stat span{font-size:15px;color:var(--ink-soft)}
+.book{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.4vw,14px);width:100%;margin-top:18px;background:var(--card);
+  border-radius:24px;padding:clamp(12px,3vw,20px);box-shadow:0 6px 0 var(--card-edge)}
+.stk{aspect-ratio:1;border-radius:18px;background:#fdf0d8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.stk span{font-size:clamp(30px,9vw,48px);line-height:1}
+.stk small{font-size:12px;color:var(--ink-soft);font-weight:500}
+.stk.empty{background:none;border:2px dashed #e2cfaf;color:#c3a982;font-size:14px;font-weight:600}
+.panel{width:100%;background:var(--card);border-radius:22px;padding:16px 18px;margin-top:14px;box-shadow:0 4px 0 var(--card-edge)}
+.panel h3{margin:0 0 8px;font-size:22px}
+.panel p{margin:6px 0;font-size:16px;color:var(--ink-soft)}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0;font-size:17px}
+.field.radio{justify-content:flex-start}
+.panel input,.panel select,.panel textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--tile-edge);border-radius:12px;padding:8px 10px;-webkit-user-select:text;user-select:text}
+.panel textarea{width:100%;resize:vertical;margin-top:6px}
+.panel input[type=radio]{width:22px;height:22px;accent-color:var(--orange2);margin:0 8px 0 0;padding:0}
+.gate-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.gate-row input{width:120px}
+.scroll{overflow-x:auto}
+.wtable{width:100%;border-collapse:collapse;font-size:16px}
+.wtable th{text-align:left;font-size:14px;color:var(--ink-soft);font-weight:600;padding:6px}
+.wtable td{padding:8px 6px;border-top:1px solid #efe3cf}
+.wtable td.n{font-variant-numeric:tabular-nums;text-align:right;width:3em}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.st.mastered{background:var(--good-bg);color:#3f7a26}.st.tricky{background:#fbe5dd;color:#8a3a26}.st.learning{background:#fde8c6;color:#8a5a14}.st.new{background:#eee8da;color:#7a6a52}
+
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 .confetti span{position:absolute;top:-50px;font-size:28px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
@@ -175,14 +253,24 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
     <div class="scene-card" id="homeCapy" role="img" aria-label="Bely the giraffe in a sunny meadow"></div>
     <button class="start" id="startBtn"><span class="bee" aria-hidden="true">🐝</span><span class="lbl">Start practice</span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="start alt" id="beeBtn"><span class="bee" aria-hidden="true">🎤</span><span class="lbl">Bee Mode<span class="sub">Spell from memory, like the real bee</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="countdown" id="countdown" hidden></div>
     <div class="progress-card">
-      <div class="row"><b>3rd grade list</b><span><span id="beeCount">0</span> / 50 mastered</span></div>
+      <div class="row"><b>Today</b><span><span id="todayCount">0</span> / <span id="todayGoal">10</span> words</span></div>
+      <i class="bar"><i id="todayMeter"></i></i>
+      <div class="row2"><span class="streak" id="streakTxt"></span><button class="linkbtn" id="stickersBtn">Sticker book ›</button></div>
+    </div>
+    <div class="progress-card">
+      <div class="row"><b id="listName">3rd grade list</b><span><span id="beeCount">0</span> / <span id="listSize">50</span> mastered</span></div>
       <i class="bar"><i id="beeMeter"></i></i>
+      <div class="row2"><span id="trickyTxt"></span><button class="linkbtn" id="trickyBtn" hidden>Practice tricky words ›</button></div>
     </div>
     <div class="dress">
       <h2>Dress up Bely</h2>
       <div class="accs" id="accs"></div>
     </div>
+    <div class="footer"><button class="parent-link" id="parentBtn">Parent page</button></div>
   </section>
 
   <!-- GAME -->
@@ -203,6 +291,15 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <button class="btn primary" id="sayBtn">👂 Hear word</button>
       <button class="btn" id="sentenceBtn">💬 Sentence</button>
     </div>
+    <div class="bee-area" id="beeArea">
+      <div class="typed" id="typed" aria-live="polite"></div>
+      <div class="answer" id="answer" hidden></div>
+      <div class="kb" id="kb" aria-label="Letter keyboard"></div>
+      <div class="bee-actions">
+        <button class="btn primary big" id="beeCheck">Check ✓</button>
+        <button class="btn primary big" id="beeNext" hidden>Next word ›</button>
+      </div>
+    </div>
     <div class="slots" id="slots" aria-label="Your spelling"></div>
     <div class="tray" id="tray"></div>
     <div class="tools">
@@ -219,9 +316,66 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <div class="end-stars" id="endStars">⭐⭐⭐</div>
       <p id="endText"></p>
       <div class="unlock" id="unlock" hidden></div>
+      <div class="end-extra" id="endExtra"></div>
       <div class="end-actions">
         <button class="btn primary big" id="againBtn">Play again</button>
         <button class="btn big" id="toHomeBtn">Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKER BOOK -->
+  <section class="screen" id="stickers">
+    <div class="topbar"><button class="icon-btn" id="stkHome" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button></div>
+    <h1 class="page-title">Sticker book</h1>
+    <p class="subtitle">Spell <span id="stGoal">10</span> words in a day to earn a sticker.</p>
+    <div class="stat-row">
+      <div class="stat"><b id="stStreak">0</b><span>day streak</span></div>
+      <div class="stat"><b id="stDays">0</b><span>days practiced</span></div>
+      <div class="stat"><b id="stCount">0</b><span>stickers</span></div>
+    </div>
+    <div class="book" id="book"></div>
+  </section>
+
+  <!-- PARENT PAGE -->
+  <section class="screen" id="parent">
+    <div class="topbar"><button class="icon-btn" id="parHome" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button></div>
+    <h1 class="page-title">Parent page</h1>
+    <form class="panel" id="gate">
+      <h3>Grown-ups only</h3>
+      <p id="gateQ">What is 14 × 6?</p>
+      <div class="gate-row"><input id="gateIn" inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="btn primary" id="gateGo" type="submit">Open</button></div>
+      <p id="gateMsg"></p>
+    </form>
+    <div id="parentBody" hidden style="width:100%">
+      <div class="stat-row">
+        <div class="stat"><b id="pMastered">0</b><span>mastered</span></div>
+        <div class="stat"><b id="pTricky">0</b><span>tricky</span></div>
+        <div class="stat"><b id="pDays">0</b><span>days practiced</span></div>
+      </div>
+      <div class="panel">
+        <h3>Spelling bee</h3>
+        <div class="field"><label for="beeDate">Bee date</label><input type="date" id="beeDate"></div>
+        <div class="field"><label for="goalSel">Words per day for a sticker</label>
+          <select id="goalSel"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
+      </div>
+      <div class="panel">
+        <h3>Word list</h3>
+        <div class="field radio"><label><input type="radio" name="list" value="bee" id="listBee">3rd grade bee list (50 words)</label></div>
+        <div class="field radio"><label><input type="radio" name="list" value="custom" id="listCustom">My words (<span id="customN">0</span>)</label></div>
+        <label for="customWords">My words, one per line</label>
+        <textarea id="customWords" rows="6" placeholder="hospital&#10;pumpkin&#10;because"></textarea>
+        <p>New words are read aloud by the device’s voice.</p>
+        <button class="btn" id="saveWords" type="button">Save my words</button>
+      </div>
+      <div class="panel">
+        <h3>Every word</h3>
+        <div class="scroll"><table class="wtable"><thead><tr><th>Word</th><th>Status</th><th class="n">Right</th><th class="n">Missed</th></tr></thead><tbody id="wbody"></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h3>Start over</h3>
+        <p>Clears stars, stickers and word progress on this device.</p>
+        <button class="btn" id="resetBtn" type="button">Reset progress</button>
       </div>
     </div>
   </section>
@@ -288,9 +442,8 @@ var LEVELS = [
     ["bamboo","🎋","Pandas love to eat bamboo."]
   ]
 ];
-var ROUNDS=[10];
-var BEE=0, ROUND=10;
-var EXTRA = [3];
+var BEE_WORDS=LEVELS[0];
+var ROUND=10, EXTRA=3;
 
 var ACCS = [
   {id:"orange", need:0,  name:"Orange",       x:39.4, y:17.0, w:12.3},
@@ -308,9 +461,39 @@ var NUDGES = ["Almost! Try again","So close!","Keep going, you got this!","Green
 /* ---------- storage (safe) ---------- */
 function load(k,d){try{var v=localStorage.getItem("capy:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function save(k,v){try{localStorage.setItem("capy:"+k,JSON.stringify(v))}catch(e){}}
-var state = {stars:load("stars",0), acc:load("acc","orange"), muted:load("muted",false), mastered:load("mastered",{})};
+var state = {stars:load("stars",0), acc:load("acc","orange"), muted:load("muted",false),
+  stats:load("stats",null), days:load("days",[]), stickers:load("stickers",[]), today:load("today",{d:"",n:0}),
+  goal:load("goal",10), beeDate:load("beeDate",""), list:load("list","bee"), custom:load("custom",[])};
 if(!ACCS.some(function(a){return a.id===state.acc}))state.acc="orange";
-function masteredCount(){return LEVELS[BEE].filter(function(w){return state.mastered[w[0]]}).length}
+if(!state.stats){ // carry over progress from the first version (one perfect = mastered)
+  state.stats={}; var oldM=load("mastered",{});
+  Object.keys(oldM).forEach(function(w){state.stats[w]={r:2,x:0,s:2}}); save("stats",state.stats);
+}
+function st(w){return state.stats[w]||(state.stats[w]={r:0,x:0,s:0})}
+function wordStatus(w){var s=state.stats[w];if(!s||(!s.r&&!s.x))return"new";if(s.s>=2)return"mastered";if(s.x>0)return"tricky";return"learning"}
+function activeWords(){
+  if(state.list==="custom"&&state.custom.length)return state.custom.map(function(w){
+    for(var i=0;i<BEE_WORDS.length;i++)if(BEE_WORDS[i][0]===w)return BEE_WORDS[i];
+    return [w,"📝",""];
+  });
+  return BEE_WORDS;
+}
+function masteredCount(){return activeWords().filter(function(w){return wordStatus(w[0])==="mastered"}).length}
+function trickyWords(){return activeWords().filter(function(w){return wordStatus(w[0])==="tricky"})}
+
+/* ---------- days, streak, stickers ---------- */
+function pad(n){return (n<10?"0":"")+n}
+function dayStr(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function dayNum(str){var p=str.split("-");return Math.round(new Date(+p[0],p[1]-1,+p[2],12).getTime()/864e5)}
+function todayCount(){return state.today.d===dayStr()?state.today.n:0}
+function streak(){
+  var seen={};state.days.forEach(function(d){seen[dayNum(d)]=1});
+  var t=dayNum(dayStr()),n=0; if(!seen[t])t--; while(seen[t]){n++;t--} return n;
+}
+var STICKERS=["🦒","🌻","🍊","🐝","🌈","🦋","🍓","🌸","🐞","🍉","🎈","🌙","🍀","🐢","🦜","🍦","🐧","🎨","🚀","🦄","🐙","🌼","🍪","🏆","🎀","🐠","🌟","👑","🌵","🍩"];
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function shortDate(d){var p=d.split("-");return MONTHS[p[1]-1]+" "+(+p[2])}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
 /* ---------- painted scene ---------- */
 var STAR_SVG='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z" fill="#f7c531" stroke="#e0a91b" stroke-width="1.2" stroke-linejoin="round"/></svg>';
@@ -387,7 +570,7 @@ function preloadRound(){g.words.forEach(function(w){loadClip(w[0]);loadClip(w[0]
 function $(id){return document.getElementById(id)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("active",s.id===id)});window.scrollTo(0,0)}
+function show(id){var cf=document.getElementById("confetti");if(cf&&id!=="end"&&id!=="game")cf.innerHTML="";document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("active",s.id===id)});window.scrollTo(0,0)}
 var toastT; function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove("show")},2200)}
 function confetti(n){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -400,13 +583,27 @@ function capyMood(el,mood,anim){
   var inner=el.querySelector(".scene-inner"); if(!inner||!anim)return;
   inner.classList.remove("jump","wobble");void inner.offsetWidth;inner.classList.add(anim);
 }
-var homeLine="Let\u2019s spell together!";
+var homeLine="Let’s spell together!";
 function renderCapys(){
   $("homeCapy").innerHTML=sceneHTML(homeLine);
   $("gameCapy").innerHTML=sceneHTML("");
   $("totalStars").textContent=state.stars;
-  var mc=masteredCount(); $("beeCount").textContent=mc; $("beeMeter").style.width=(mc/50*100)+"%";
-  renderAccs();
+  var words=activeWords(), mc=masteredCount(), tricky=trickyWords().length;
+  $("listName").textContent=state.list==="custom"&&state.custom.length?"My words":"3rd grade list";
+  $("beeCount").textContent=mc; $("listSize").textContent=words.length; $("beeMeter").style.width=(mc/Math.max(1,words.length)*100)+"%";
+  $("trickyTxt").textContent=tricky?(tricky+" tricky "+(tricky===1?"word":"words")+" to practice"):(mc?"No tricky words right now":"Tricky words show up here");
+  $("trickyBtn").hidden=!tricky;
+  var n=todayCount(); $("todayCount").textContent=n; $("todayGoal").textContent=state.goal;
+  $("todayMeter").style.width=Math.min(100,n/state.goal*100)+"%";
+  var sk=streak(), gotToday=state.stickers.some(function(x){return x.d===dayStr()});
+  $("streakTxt").textContent=gotToday?("🔥 "+sk+"-day streak · sticker earned!"):sk?("🔥 "+sk+"-day streak"):"Practice today to start a streak!";
+  renderCountdown(); renderAccs();
+}
+function renderCountdown(){
+  var el=$("countdown"); if(!state.beeDate){el.hidden=true;return}
+  var d=dayNum(state.beeDate)-dayNum(dayStr()); if(d<0){el.hidden=true;return}
+  el.hidden=false;
+  el.textContent=d===0?"🐝 Today is the spelling bee. You can do it!":d===1?"🐝 The spelling bee is tomorrow!":"🐝 "+d+" days until the spelling bee";
 }
 function renderAccs(){
   var box=$("accs");box.innerHTML="";
@@ -425,33 +622,67 @@ function renderAccs(){
 }
 function updateMute(){var b=$("muteBtn");b.innerHTML=state.muted?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>';b.setAttribute("aria-label",state.muted?"Sound off":"Sound on")}
 
-/* ---------- game ---------- */
+/* ---------- round setup ---------- */
 var g=null;
-function startRound(level){
+function pickWords(pool){
+  var pri={tricky:0,"new":1,learning:2,mastered:3};
+  var sorted=shuffle(pool).sort(function(a,b){return pri[wordStatus(a[0])]-pri[wordStatus(b[0])]});
+  var n=Math.min(ROUND,pool.length);
+  var fresh=sorted.filter(function(w){return wordStatus(w[0])!=="mastered"}), done=sorted.filter(function(w){return wordStatus(w[0])==="mastered"});
+  var review=Math.min(2,done.length), take=fresh.slice(0,n-review);
+  take=take.concat(done.slice(0,n-take.length));
+  return shuffle(take);
+}
+function startRound(mode,onlyTricky){
   audio();
-  ROUND=ROUNDS[level];
-  var all=shuffle(LEVELS[level]);
-  var words=all.filter(function(w){return !state.mastered[w[0]]}).concat(all.filter(function(w){return state.mastered[w[0]]})).slice(0,ROUND);
-  words=shuffle(words);
-  g={level:level,words:words,i:0,roundStars:0,perfect:0,newMastered:0};
+  var pool=onlyTricky?trickyWords():activeWords();
+  if(!pool.length){toast(onlyTricky?"No tricky words right now!":"Add some words on the parent page");return}
+  g={mode:mode,tricky:!!onlyTricky,words:pickWords(pool),i:0,roundStars:0,perfect:0,newMastered:0,missed:[],newSticker:null,goalHit:false};
+  g.total=g.words.length;
+  $("game").classList.toggle("bee",mode==="bee");
   $("roundStars").textContent="0";
   preloadRound(); show("game"); nextWord();
 }
 function nextWord(){
   var w=g.words[g.i]; g.word=w[0]; g.emoji=w[1]; g.sentence=w[2];
-  g.mistakes=0; g.hinted=false; g.done=false;
-  var letters=g.word.split(""); var abc="abcdefghijklmnopqrstuvwxyz";
-  for(var k=0;k<EXTRA[g.level];k++){var c;do{c=pick(abc.split(""))}while(letters.indexOf(c)>-1&&Math.random()<.85);letters.push(c)}
-  g.tiles=shuffle(letters).map(function(ch,idx){return{id:idx,ch:ch,used:false}});
-  g.slots=g.word.split("").map(function(){return{tile:null,locked:false}});
+  g.mistakes=0; g.hinted=false; g.done=false; g.typed=""; g.beeResult="";
   $("pic").textContent=g.emoji;
-  $("msg").textContent=canSpeak?"Listen and spell the word":"Spell the word for the picture";
-  if(g.level===BEE&&state.mastered[g.word])$("msg").textContent="Review word — you know this one!";
-  $("progressBar").style.width=(g.i/ROUND*100)+"%";
-  renderBoard();
-  setTimeout(function(){speakWord()},350);
+  var status=wordStatus(g.word);
+  $("msg").textContent=status==="tricky"?"Tricky word. You've got this!":status==="mastered"?"Review word. You know this one!":
+    g.mode==="bee"?"Listen, then type the word":"Listen and spell the word";
+  $("sentenceBtn").disabled=!g.sentence;
+  $("progressBar").style.width=(g.i/g.total*100)+"%";
+  $("answer").hidden=true;
+  if(g.mode==="bee")renderBee();
+  else{
+    var letters=g.word.split(""), abc="abcdefghijklmnopqrstuvwxyz";
+    for(var k=0;k<EXTRA;k++){var c;do{c=pick(abc.split(""))}while(letters.indexOf(c)>-1&&Math.random()<.85);letters.push(c)}
+    g.tiles=shuffle(letters).map(function(ch,idx){return{id:idx,ch:ch,used:false}});
+    g.slots=g.word.split("").map(function(){return{tile:null,locked:false}});
+    renderBoard();
+  }
+  setTimeout(function(){if(g&&!g.done)speakWord()},350);
 }
-function speakWord(){ if(state.muted){$("msg").textContent="Sound is off 🔇 — turn it on to hear the word";return} voiceSeq([g.word],g.word); capyMood($("gameCapy"),null,"wobble"); }
+function speakWord(){ if(state.muted){$("msg").textContent="Sound is off. Turn it on to hear the word";return} voiceSeq([g.word],g.word); capyMood($("gameCapy"),null,"wobble"); }
+
+/* a finished word: update its record, today's count, streak and sticker */
+function recordWord(perfect){
+  var s=st(g.word), wasMastered=s.s>=2;
+  if(perfect){s.r++;s.s++}else{s.x++;s.s=0;if(g.missed.indexOf(g.word)<0)g.missed.push(g.word)}
+  save("stats",state.stats);
+  if(!wasMastered&&s.s>=2)g.newMastered++;
+  var t=dayStr(); if(state.today.d!==t)state.today={d:t,n:0};
+  state.today.n++; save("today",state.today);
+  if(state.days.indexOf(t)<0){state.days.push(t);save("days",state.days)}
+  if(state.today.n>=state.goal&&!state.stickers.some(function(x){return x.d===t})){
+    var stk={d:t,e:STICKERS[state.stickers.length%STICKERS.length]};
+    state.stickers.push(stk);save("stickers",state.stickers);g.newSticker=stk;
+    toast("New sticker "+stk.e+" Daily goal reached!");
+  }
+}
+function advance(){stopVoice(); g.i++; if(g.i>=g.total)endRound(); else nextWord();}
+
+/* ---------- letter tiles mode ---------- */
 function renderBoard(){
   var sl=$("slots");sl.innerHTML="";sl.classList.toggle("many",g.word.length>7);
   var firstEmpty=g.slots.findIndex(function(s){return s.tile===null});
@@ -482,17 +713,12 @@ function removeAt(i){
   if(g.done)return; var s=g.slots[i]; if(s.tile===null||s.locked)return;
   clearWrong(); g.tiles[s.tile].used=false; s.tile=null; sfx.back(); renderBoard();
 }
-function undo(){
-  for(var i=g.slots.length-1;i>=0;i--){if(g.slots[i].tile!==null&&!g.slots[i].locked){removeAt(i);return}}
-}
+function undo(){for(var i=g.slots.length-1;i>=0;i--){if(g.slots[i].tile!==null&&!g.slots[i].locked){removeAt(i);return}}}
 function clearWrong(){g.slots.forEach(function(s){s.wrong=false})}
 function check(){
   if(g.done)return;
   var allRight=true;
-  g.slots.forEach(function(s,i){
-    var ok=g.tiles[s.tile].ch===g.word[i];
-    if(ok)s.locked=true; else {s.wrong=true;allRight=false}
-  });
+  g.slots.forEach(function(s,i){var ok=g.tiles[s.tile].ch===g.word[i]; if(ok)s.locked=true; else {s.wrong=true;allRight=false}});
   if(allRight){win();return}
   g.mistakes++; sfx.oops(); renderBoard();
   capyMood($("gameCapy"),"worried","wobble");
@@ -500,18 +726,16 @@ function check(){
   setTimeout(function(){
     if(g.done)return;
     g.slots.forEach(function(s){if(s.wrong){g.tiles[s.tile].used=false;s.tile=null;s.wrong=false}});
-    renderBoard(); capyMood($("gameCapy"),null);
+    renderBoard();
   },900);
 }
 function hint(){
-  if(g.done)return; clearWrong();
+  if(g.done||g.mode!=="tiles")return; clearWrong();
   var i=g.slots.findIndex(function(s){return !s.locked}); if(i<0)return;
   var need=g.word[i], s=g.slots[i];
   if(s.tile!==null){g.tiles[s.tile].used=false;s.tile=null}
   var t=g.tiles.find(function(t){return !t.used&&t.ch===need});
-  if(!t){ // it's sitting in another unlocked slot
-    for(var j=0;j<g.slots.length;j++){var o=g.slots[j];if(!o.locked&&o.tile!==null&&g.tiles[o.tile].ch===need){t=g.tiles[o.tile];o.tile=null;t.used=false;break}}
-  }
+  if(!t){for(var j=0;j<g.slots.length;j++){var o=g.slots[j];if(!o.locked&&o.tile!==null&&g.tiles[o.tile].ch===need){t=g.tiles[o.tile];o.tile=null;t.used=false;break}}}
   if(!t)return;
   s.tile=t.id;s.locked=true;t.used=true;g.hinted=true;
   sfx.pop(); say(need,0.8); $("msg").textContent="Bely helped with “"+need+"”";
@@ -519,57 +743,181 @@ function hint(){
   if(g.slots.every(function(s){return s.tile!==null}))setTimeout(check,300);
 }
 function win(){
-  g.done=true; var earned=(g.mistakes===0&&!g.hinted)?2:1; if(earned===2){g.perfect++;
-    if(!state.mastered[g.word]){state.mastered[g.word]=1;save("mastered",state.mastered);if(g.level===BEE)g.newMastered++}}
+  g.done=true; var perfect=g.mistakes===0&&!g.hinted, earned=perfect?2:1;
+  if(perfect)g.perfect++;
+  recordWord(perfect);
   g.roundStars+=earned; $("roundStars").textContent=g.roundStars;
   renderBoard(); sfx.yay(); confetti(18);
   capyMood($("gameCapy"),"happy","jump");
   $("msg").textContent=pick(CHEERS)+" "+(earned===2?"⭐⭐":"⭐");
   setTimeout(function(){voiceSeq([g.word],g.word)},300);
-  setTimeout(function(){
-    stopVoice(); g.i++; if(g.i>=ROUND)endRound(); else nextWord();
-  },2300);
+  setTimeout(advance,2300);
 }
+
+/* ---------- bee mode (type from memory) ---------- */
+var KB_ROWS=["qwertyuiop","asdfghjkl","zxcvbnm"];
+function buildKb(){
+  $("kb").innerHTML=KB_ROWS.map(function(row,i){
+    return '<div class="r">'+row.split("").map(function(c){return '<button class="key" data-k="'+c+'" aria-label="'+c+'">'+c+'</button>'}).join("")+
+      (i===2?'<button class="key wide" data-k="back" aria-label="Delete">⌫</button>':'')+'</div>';
+  }).join("");
+}
+function beeKey(k){
+  if(!g||g.mode!=="bee"||g.done)return; audio();
+  if(k==="back"){if(!g.typed)return;g.typed=g.typed.slice(0,-1);sfx.back()}
+  else if(g.typed.length<20){g.typed+=k;sfx.pop()}
+  renderBee();
+}
+function renderBee(){
+  var t=$("typed"); t.className="typed"+(g.beeResult==="ok"?" ok":g.beeResult==="no"?" no":"");
+  t.textContent=g.typed;
+  if(!g.typed&&!g.done){var ph=document.createElement("span");ph.className="ph";ph.textContent="Type the word";t.appendChild(ph)}
+  if(!g.done){var c=document.createElement("span");c.className="caret";t.appendChild(c)}
+  $("beeCheck").hidden=g.done; $("beeCheck").disabled=!g.typed; $("beeNext").hidden=!(g.done&&g.beeResult==="no");
+  $("kb").classList.toggle("off",g.done);
+}
+function beeCheck(){
+  if(!g||g.done||!g.typed)return;
+  g.done=true;
+  if(g.typed===g.word){
+    g.beeResult="ok"; g.perfect++; recordWord(true);
+    g.roundStars+=3; $("roundStars").textContent=g.roundStars;
+    sfx.yay(); confetti(22); capyMood($("gameCapy"),"happy","jump");
+    $("msg").textContent=pick(CHEERS)+" ⭐⭐⭐";
+    renderBee();
+    setTimeout(function(){voiceSeq([g.word],g.word)},300);
+    setTimeout(advance,2300);
+  } else {
+    g.beeResult="no"; recordWord(false);
+    sfx.oops(); capyMood($("gameCapy"),"worried","wobble");
+    $("msg").textContent="Not quite. Let's learn this one!";
+    var ans=$("answer"); ans.hidden=false;
+    ans.innerHTML='It’s spelled<span class="word">'+g.word.split("").map(function(ch,i){
+      return '<span'+(g.typed[i]!==ch?' class="x"':'')+'>'+esc(ch)+'</span>'}).join("")+'</span>';
+    renderBee();
+    setTimeout(function(){voiceSeq([g.word],g.word)},400);
+  }
+}
+
+/* ---------- end of round ---------- */
 function endRound(){
   var before=state.stars; state.stars+=g.roundStars; save("stars",state.stars);
   $("progressBar").style.width="100%";
-  var max=ROUND*2, r=g.roundStars/max;
+  var per=g.mode==="bee"?3:2, r=g.roundStars/(g.total*per);
   $("endTitle").textContent=r>=.85?"Super speller!":r>=.6?"Great job!":"Nice work!";
   $("endStars").textContent=r>=.85?"⭐⭐⭐":r>=.6?"⭐⭐":"⭐";
-  $("endText").textContent="You earned "+g.roundStars+" stars!"+(g.perfect?" "+g.perfect+" perfect "+(g.perfect===1?"word":"words")+" 🎯":"");
-  if(g.level===BEE)$("endText").textContent+=" 🐝 "+masteredCount()+"/50 bee words mastered"+(g.newMastered?" (+"+g.newMastered+" new!)":"")+".";
+  var words=activeWords();
+  $("endText").textContent="You earned "+g.roundStars+" stars! "+g.perfect+" of "+g.total+" spelled perfectly."+
+    " "+masteredCount()+"/"+words.length+" words mastered"+(g.newMastered?" (+"+g.newMastered+" new!)":"")+".";
   var newly=ACCS.filter(function(a){return a.need>before&&a.need<=state.stars});
   var un=$("unlock");
   if(newly.length){un.hidden=false;un.innerHTML='<img src="img/acc-'+newly[newly.length-1].id+'.png" alt="">New for Bely: '+newly.map(function(a){return a.name}).join(", ")+"!"}
   else{var nx=ACCS.find(function(a){return a.need>state.stars});
     if(nx){un.hidden=false;un.innerHTML='<img src="img/acc-'+nx.id+'.png" alt="">'+(nx.need-state.stars)+" more stars to unlock the "+nx.name.toLowerCase()}else un.hidden=true}
+  var sk=streak(), extra="";
+  if(g.newSticker){
+    extra+='<div class="line">New sticker '+g.newSticker.e+' You reached today’s goal!</div>';
+    if([3,7,14,21,30,50,100].indexOf(sk)>-1)extra+='<div class="line">🔥 '+sk+' days in a row! Amazing!</div>';
+  } else {
+    var left=state.goal-todayCount();
+    extra+='<div class="line">'+(left>0?left+" more "+(left===1?"word":"words")+" today for a sticker":"🔥 "+sk+"-day streak")+'</div>';
+  }
+  if(g.missed.length)extra+='<div class="line">Words to practice again<div class="chips">'+g.missed.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join("")+'</div></div>';
+  $("endExtra").innerHTML=extra;
   $("springCapy").innerHTML=sceneHTML($("endTitle").textContent);
-  show("end"); sfx.win(); confetti(40);
-
+  show("end"); sfx.win(); confetti(g.newSticker?60:40);
   renderCapys();
 }
 
+/* ---------- sticker book ---------- */
+function openStickers(){
+  $("stStreak").textContent=streak(); $("stDays").textContent=state.days.length; $("stCount").textContent=state.stickers.length; $("stGoal").textContent=state.goal;
+  var n=state.stickers.length, slots=Math.max(12,Math.ceil((n+1)/4)*4), html="";
+  state.stickers.forEach(function(x){html+='<div class="stk"><span>'+x.e+'</span><small>'+shortDate(x.d)+'</small></div>'});
+  for(var i=n;i<slots;i++)html+='<div class="stk empty">'+(i===n?"Next!":"")+'</div>';
+  $("book").innerHTML=html; show("stickers");
+}
+
+/* ---------- parent page ---------- */
+var gateAns=0, resetArmed=false;
+function openParent(){
+  var a=12+Math.floor(Math.random()*8), b=3+Math.floor(Math.random()*7); gateAns=a*b;
+  $("gateQ").textContent="What is "+a+" × "+b+"?"; $("gateIn").value=""; $("gateMsg").textContent="";
+  $("gate").hidden=false; $("parentBody").hidden=true; show("parent");
+}
+function renderParent(){
+  var words=activeWords();
+  $("pMastered").textContent=masteredCount()+"/"+words.length; $("pTricky").textContent=trickyWords().length; $("pDays").textContent=state.days.length;
+  $("beeDate").value=state.beeDate; $("goalSel").value=String(state.goal);
+  $("listBee").checked=state.list!=="custom"; $("listCustom").checked=state.list==="custom";
+  $("customWords").value=state.custom.join("\n"); $("customN").textContent=state.custom.length;
+  var order={tricky:0,learning:1,"new":2,mastered:3}, label={tricky:"Tricky",learning:"Learning","new":"New",mastered:"Mastered"};
+  $("wbody").innerHTML=words.slice().sort(function(a,b){return order[wordStatus(a[0])]-order[wordStatus(b[0])]||(a[0]<b[0]?-1:1)}).map(function(w){
+    var s=state.stats[w[0]]||{r:0,x:0}, k=wordStatus(w[0]);
+    return '<tr><td>'+esc(w[0])+'</td><td><span class="st '+k+'">'+label[k]+'</span></td><td class="n">'+s.r+'</td><td class="n">'+s.x+'</td></tr>';
+  }).join("");
+}
+
 /* ---------- wiring ---------- */
-$("startBtn").addEventListener("click",function(){startRound(BEE)});
+$("startBtn").addEventListener("click",function(){startRound("tiles")});
+$("beeBtn").addEventListener("click",function(){startRound("bee")});
+$("trickyBtn").addEventListener("click",function(){startRound("tiles",true)});
+$("stickersBtn").addEventListener("click",openStickers);
+$("stkHome").addEventListener("click",function(){renderCapys();show("home")});
+$("parentBtn").addEventListener("click",openParent);
+$("parHome").addEventListener("click",function(){renderCapys();show("home")});
 $("sayBtn").addEventListener("click",function(){audio();speakWord()});
-$("sentenceBtn").addEventListener("click",function(){audio();if(state.muted){$("msg").textContent=g.sentence.replace(new RegExp(g.word,"i"),"____");return}
+$("sentenceBtn").addEventListener("click",function(){audio();if(!g.sentence)return;
+  if(state.muted){$("msg").textContent=g.sentence.replace(new RegExp(g.word,"i"),"____");return}
   voiceSeq([g.word,g.word+"-s",g.word],g.word+". "+g.sentence+" "+g.word+".")});
 $("hintBtn").addEventListener("click",hint);
 $("clearBtn").addEventListener("click",undo);
+$("kb").addEventListener("click",function(e){var b=e.target.closest(".key");if(b)beeKey(b.dataset.k)});
+$("beeCheck").addEventListener("click",beeCheck);
+$("beeNext").addEventListener("click",advance);
 $("homeBtn").addEventListener("click",function(){stopVoice();renderCapys();show("home")});
 $("toHomeBtn").addEventListener("click",function(){renderCapys();show("home")});
-$("againBtn").addEventListener("click",function(){startRound(g.level)});
+$("againBtn").addEventListener("click",function(){startRound(g.mode,g.tricky&&trickyWords().length>0)});
 $("muteBtn").addEventListener("click",function(){state.muted=!state.muted;save("muted",state.muted);updateMute();if(state.muted)stopVoice();else sfx.pop()});
 $("homeCapy").addEventListener("click",function(){audio();capyMood($("homeCapy"),"happy","jump");sfx.yay();
-  var lines=["Let\u2019s spell together!","I love oranges!","Tap start to play!","You\u2019re doing great!"];homeLine=pick(lines);var b=$("homeCapy").querySelector(".bubble");if(b)b.textContent=homeLine});
+  var lines=["Let’s spell together!","I love oranges!","Tap start to play!","You’re doing great!"];homeLine=pick(lines);var b=$("homeCapy").querySelector(".bubble");if(b)b.textContent=homeLine});
+$("gate").addEventListener("submit",function(e){e.preventDefault();
+  if(parseInt($("gateIn").value,10)===gateAns){$("gate").hidden=true;$("parentBody").hidden=false;renderParent()}
+  else $("gateMsg").textContent="Not quite. This page is for grown-ups.";});
+$("beeDate").addEventListener("change",function(){state.beeDate=this.value;save("beeDate",state.beeDate);renderCountdown();toast(this.value?"Bee date saved":"Bee date cleared")});
+$("goalSel").addEventListener("change",function(){state.goal=parseInt(this.value,10)||10;save("goal",state.goal);toast("Daily goal: "+state.goal+" words")});
+document.querySelectorAll('input[name="list"]').forEach(function(rb){rb.addEventListener("change",function(){
+  if(this.value==="custom"&&!state.custom.length){toast("Add your words first");$("listBee").checked=true;return}
+  state.list=this.value;save("list",state.list);renderParent();toast(state.list==="custom"?"Playing My words":"Playing the 3rd grade list");
+})});
+$("saveWords").addEventListener("click",function(){
+  var seen={}, list=$("customWords").value.toLowerCase().split(/[\s,;]+/).map(function(w){return w.replace(/[^a-z]/g,"")})
+    .filter(function(w){if(w.length<2||w.length>20||seen[w])return false;seen[w]=1;return true}).slice(0,100);
+  state.custom=list;save("custom",list);
+  if(!list.length&&state.list==="custom"){state.list="bee";save("list","bee")}
+  renderParent();toast(list.length?("Saved "+list.length+" "+(list.length===1?"word":"words")):"My words cleared");
+});
+$("resetBtn").addEventListener("click",function(){
+  if(!resetArmed){resetArmed=true;this.textContent="Tap again to reset";var btn=this;setTimeout(function(){resetArmed=false;btn.textContent="Reset progress"},3000);return}
+  ["stars","stats","days","stickers","today","acc","mastered"].forEach(function(k){try{localStorage.removeItem("capy:"+k)}catch(e){}});
+  state.stars=0;state.stats={};state.days=[];state.stickers=[];state.today={d:"",n:0};state.acc="orange";
+  resetArmed=false;this.textContent="Reset progress";renderParent();renderCapys();toast("Progress reset");
+});
 document.addEventListener("keydown",function(e){
-  if(!$("game").classList.contains("active")||!g)return;
+  if(!g||!$("game").classList.contains("active"))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(g.mode==="bee"){
+    if(e.key==="Enter"){e.preventDefault();if(!g.done)beeCheck();else if(g.beeResult==="no")advance();return}
+    if(e.key==="Backspace"){e.preventDefault();beeKey("back");return}
+    var kk=(e.key||"").toLowerCase(); if(kk.length===1&&kk>="a"&&kk<="z")beeKey(kk);
+    return;
+  }
   if(e.key==="Backspace"){e.preventDefault();undo();return}
   if(e.key===" "){e.preventDefault();speakWord();return}
   var k=(e.key||"").toLowerCase(); if(k.length!==1||k<"a"||k>"z")return;
   var t=g.tiles.find(function(t){return !t.used&&t.ch===k}); if(t)place(t.id);
 });
-updateMute(); renderCapys();
+buildKb(); updateMute(); renderCapys();
 ACCS.forEach(function(a){var i=new Image();i.src="img/scene-"+a.id+".jpg"});
 })();
 </script>
