@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f8efdf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -30,6 +30,8 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%} /* no double-tap zoom */
+body{overscroll-behavior:none}
 body{
   font-family:"Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
   color:var(--ink);
@@ -1288,6 +1290,9 @@ document.addEventListener("keydown",function(e){
   var k=(e.key||"").toLowerCase(); if(k.length!==1||k<"a"||k>"z")return;
   var t=g.tiles.find(function(t){return !t.used&&t.ch===k}); if(t)place(t.id);
 });
+/* lock the page: block pinch-zoom on iPhone/iPad (Safari ignores user-scalable=no) */
+["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 buildKb(); updateMute(); renderCapys();
 (function(){var t=document.querySelector("#home .title"), txt=t.textContent;
   t.setAttribute("aria-label",txt);
