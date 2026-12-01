@@ -360,6 +360,8 @@ body.has-tabs .app{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .panel h3{color:#4a2a14}
 #parent .stat-row{margin-top:10px}
 #parent .topbar .icon-btn,.tabscreen .topbar .icon-btn{background:#fffaf0;border:2px solid #d9d7b8;box-shadow:none;border-radius:16px}
+.prompt .pic .wpic{display:block;width:clamp(120px,34vw,200px);aspect-ratio:1;object-fit:cover;border-radius:18px;margin:0 auto}
+#game.bee .prompt .pic .wpic{width:clamp(90px,24vw,170px)}
 /* end extras */
 .end-extra{margin-top:12px;display:grid;gap:10px}
 .end-extra .line{background:#f7f2df;border-radius:16px;padding:10px 14px;font-size:19px;font-weight:500}
@@ -694,6 +696,8 @@ var LEVELS = [
   ]
 ];
 var BEE_WORDS=LEVELS[0];
+/* painted picture clues (stored in R2 under /words/); words not listed here use their emoji */
+var WORD_PICS={illness:1,lead:1,groan:1,sloth:1,knit:1};
 var ROUND=10, EXTRA=3;
 
 var ACCS = [
@@ -1006,7 +1010,7 @@ function startRound(mode,onlyTricky,pool){
   g.total=g.words.length;
   $("game").classList.toggle("mock",mode==="mock");
   $("roundStars").textContent="0";
-  preloadRound(); show("game"); nextWord();
+  preloadRound(); preloadPics(); show("game"); nextWord();
 }
 function nextWord(){
   var w=g.words[g.i]; g.word=w[0]; g.emoji=w[1]; g.sentence=w[2];
@@ -1014,7 +1018,8 @@ function nextWord(){
   g.mistakes=0; g.hinted=false; g.hintCount=0; g.done=false; g.typed=""; g.beeResult=""; g.fix=0; g.restartUsed=false;
   $("game").classList.toggle("bee",g.mode!=="tiles");
   var showPic=g.mode==="tiles"||(g.mode==="bee"&&state.pics);
-  $("pic").textContent=showPic?g.emoji:"🐝"; clearTimeout(g.poseT); setPose($("gameCapy"),"thinking");
+  if(showPic&&WORD_PICS[g.word])$("pic").innerHTML='<img class="wpic" src="words/'+g.word+'.jpg" alt="" draggable="false">';
+  else $("pic").textContent=showPic?g.emoji:"🐝"; clearTimeout(g.poseT); setPose($("gameCapy"),"thinking");
   var status=wordStatus(g.word);
   $("msg").textContent=g.isRetry?"This one came back. You can do it!":g.mode==="mock"?"Word "+(g.i+1)+". Listen carefully!":
     status==="tricky"?"Tricky word. You've got this!":status==="mastered"?"Review word. You know this one!":
@@ -1452,6 +1457,7 @@ buildKb(); updateMute(); renderCapys(); show("home");
   t.addEventListener("click",function(){t.querySelectorAll(".ch").forEach(function(c){c.style.animation="none";void c.offsetWidth;c.style.animation=""});sfx.pop()});
 })();
 POSE_PRELOAD.forEach(function(n){var i=new Image();i.src="img/bely-"+n+".jpg"});
+function preloadPics(){if(g)g.words.forEach(function(w){if(WORD_PICS[w[0]]){var i=new Image();i.src="words/"+w[0]+".jpg"}})}
 })();
 </script>
 </body>

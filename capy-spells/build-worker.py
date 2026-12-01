@@ -13,12 +13,12 @@ out.append('''export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     let path = decodeURIComponent(url.pathname);
-    if (path.startsWith("/video/") && env.MEDIA) {
+    if ((path.startsWith("/video/") || path.startsWith("/words/")) && env.MEDIA) {
       // Safari plays <video> only with byte-range support, so honour Range requests
       const key = path.slice(1);
       const head = await env.MEDIA.head(key);
       if (!head) return new Response("Not found", { status: 404 });
-      const size = head.size, type = head.httpMetadata?.contentType || "video/mp4";
+      const size = head.size, type = head.httpMetadata?.contentType || (key.endsWith(".jpg") ? "image/jpeg" : "video/mp4");
       const base = { "content-type": type, "accept-ranges": "bytes", "cache-control": "public, max-age=604800" };
       const m = /bytes=(\\d*)-(\\d*)/.exec(request.headers.get("range") || "");
       if (m) {
