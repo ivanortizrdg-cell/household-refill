@@ -157,7 +157,14 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 .start .sub{display:block;font-size:clamp(14px,3.8vw,17px);font-weight:500;color:var(--ink-soft);margin-top:2px}
 .countdown{margin-top:16px;width:100%;background:#fde8c6;border-radius:18px;padding:12px 16px;font-weight:600;font-size:clamp(18px,4.8vw,22px);text-align:center}
 .row2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;font-size:clamp(16px,4.3vw,19px)}
-.linkbtn{font-weight:600;color:#b85d14;padding:6px 2px;font-size:inherit}
+.linkbtn{font-weight:600;color:#7a3f0c;background:#fde3bd;border-radius:999px;padding:10px 16px;min-height:44px;font-size:inherit;box-shadow:0 3px 0 #f2c98f}
+.linkbtn:active{transform:translateY(2px);box-shadow:none}
+#trickyTxt,#streakTxt{color:var(--ink);font-weight:500}
+.peek{color:#3f7a26;letter-spacing:.05em;font-size:1.25em}
+.note-warn{color:#9a3b22!important;font-weight:500}
+.panel input.chk{width:26px;height:26px;accent-color:var(--orange2);padding:0}
+.btn.danger{color:#a83220;border:2px solid #f0b8a8;background:#fff6f3}
+.btn.danger.armed{background:#c0452c;color:#fff;border-color:#c0452c}
 .streak{font-weight:600}
 .footer{margin-top:26px;display:flex;justify-content:center;width:100%}
 .parent-link{color:var(--ink-soft);font-size:16px;font-weight:500;text-decoration:underline;padding:12px}
@@ -352,7 +359,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="countdown" id="countdown" hidden></div>
     <div class="progress-card">
-      <div class="row"><b>Today</b><span><span id="todayCount">0</span> / <span id="todayGoal">10</span> words</span></div>
+      <div class="row"><b id="todayLabel">Today</b><span><span id="todayCount">0</span> / <span id="todayGoal">10</span> words</span></div>
       <i class="bar"><i id="todayMeter"></i></i>
       <div class="row2"><span class="streak" id="streakTxt"></span><button class="linkbtn" id="stickersBtn">Sticker book ›</button></div>
     </div>
@@ -456,6 +463,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
         <h3>Spelling bee</h3>
         <div class="field"><label for="kidName">Speller’s name (for the certificate)</label><input id="kidName" maxlength="24" autocomplete="off" placeholder="First name"></div>
         <div class="field"><label for="beeDate">Bee date</label><input type="date" id="beeDate"></div>
+        <div class="field"><label for="picsChk">Show picture clues in Bee Mode</label><input type="checkbox" id="picsChk" class="chk"></div>
         <div class="field"><label for="goalSel">Words per day for a sticker</label>
           <select id="goalSel"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
       </div>
@@ -465,7 +473,8 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
         <div class="field radio"><label><input type="radio" name="list" value="custom" id="listCustom">My words (<span id="customN">0</span>)</label></div>
         <label for="customWords">My words, one per line</label>
         <textarea id="customWords" rows="6" placeholder="hospital&#10;pumpkin&#10;because"></textarea>
-        <p>New words are read aloud by the device’s voice.</p>
+        <p>One word per line (or separated by commas). Letters only, at least 2. New words are read aloud by the device’s voice.</p>
+        <p id="wordsNote" class="note-warn" hidden></p>
         <button class="btn" id="saveWords" type="button">Save my words</button>
       </div>
       <div class="panel">
@@ -475,7 +484,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <div class="panel">
         <h3>Start over</h3>
         <p>Clears stars, stickers and word progress on this device.</p>
-        <button class="btn" id="resetBtn" type="button">Reset progress</button>
+        <button class="btn danger" id="resetBtn" type="button">Reset progress…</button>
       </div>
     </div>
   </section>
@@ -566,7 +575,7 @@ function load(k,d){try{var v=localStorage.getItem("capy:"+k);return v===null?d:J
 function save(k,v){try{localStorage.setItem("capy:"+k,JSON.stringify(v))}catch(e){}}
 var state = {stars:load("stars",0), acc:load("acc","orange"), muted:load("muted",false),
   stats:load("stats",null), days:load("days",[]), stickers:load("stickers",[]), today:load("today",{d:"",n:0}),
-  goal:load("goal",10), beeDate:load("beeDate",""), list:load("list","bee"), custom:load("custom",[]), kidName:load("kidName","")};
+  goal:load("goal",10), beeDate:load("beeDate",""), list:load("list","bee"), custom:load("custom",[]), kidName:load("kidName",""), pics:load("pics",false)};
 if(!ACCS.some(function(a){return a.id===state.acc}))state.acc="orange";
 if(!state.stats){ // carry over progress from the first version (one perfect = mastered)
   state.stats={}; var oldM=load("mastered",{});
@@ -718,8 +727,11 @@ function say(text,rate){
 }
 
 /* ---------- recorded voice (ElevenLabs clips in /audio) ---------- */
-var clipCache={}, curSrc=null, playToken=0;
+var clipCache={}, curSrc=null, playToken=0, HAS_CLIP={};
+BEE_WORDS.forEach(function(w){HAS_CLIP[w[0]]=1});
+function hasClip(name){return !!HAS_CLIP[name.replace(/-s$/,"")]}
 function loadClip(name){
+  if(!hasClip(name))return Promise.resolve(null); // custom words have no recording: never request one
   if(clipCache[name])return clipCache[name];
   var c=audio();
   clipCache[name]=fetch("audio/"+name+".mp3").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
@@ -740,11 +752,14 @@ function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 /* play a sequence like ["lead","lead-s","lead"]; fall back to device voice for anything missing */
 function voiceSeq(names,fallbackText){
   stopVoice(); var tok=playToken, missing=false;
+  if(!names.some(hasClip)){if(!state.muted)say(fallbackText,0.8);return Promise.resolve()} // speak now, inside the tap
   return names.reduce(function(p,n,i){return p.then(function(){if(tok!==playToken)return;
       return (i?wait(450):Promise.resolve()).then(function(){return playClip(n,tok)}).then(function(ok){if(!ok)missing=true})})},Promise.resolve())
     .then(function(){if(missing&&tok===playToken&&!state.muted)say(fallbackText,0.8)});
 }
-function preloadRound(){g.words.forEach(function(w){loadClip(w[0]);loadClip(w[0]+"-s")})}
+function preloadRound(){g.words.forEach(function(w){if(hasClip(w[0])){loadClip(w[0]);loadClip(w[0]+"-s")}})}
+/* iOS only lets the page talk after a tap: say a silent word during the tap so later speech works */
+function unlockSpeech(){if(!canSpeak||unlockSpeech.done)return;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u);unlockSpeech.done=true}catch(e){}}
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id)}
@@ -774,7 +789,8 @@ function renderCapys(){
   $("beeCount").textContent=mc; $("listSize").textContent=words.length; $("beeMeter").style.width=(mc/Math.max(1,words.length)*100)+"%";
   $("trickyTxt").textContent=tricky?(tricky+" tricky "+(tricky===1?"word":"words")+" to practice"):(mc?"No tricky words right now":"Tricky words show up here");
   $("trickyBtn").hidden=!tricky;
-  var n=todayCount(); $("todayCount").textContent=n; $("todayGoal").textContent=state.goal;
+  var n=todayCount(); $("todayCount").textContent=Math.min(n,state.goal); $("todayGoal").textContent=state.goal;
+  $("todayLabel").textContent=n>=state.goal?"Today: goal reached ✓":"Today";
   $("todayMeter").style.width=Math.min(100,n/state.goal*100)+"%";
   var sk=streak(), gotToday=state.stickers.some(function(x){return x.d===dayStr()});
   $("streakTxt").textContent=gotToday?("🔥 "+sk+"-day streak · sticker earned!"):sk?("🔥 "+sk+"-day streak"):"Practice today to start a streak!";
@@ -832,7 +848,7 @@ function mockOrder(pool){ // easier words first, like real bee rounds
   return groups[0].concat(groups[1],groups[2]);
 }
 function startRound(mode,onlyTricky,pool){
-  audio();
+  audio(); unlockSpeech();
   pool=pool||(onlyTricky?trickyWords():activeWords());
   if(!pool.length){toast(onlyTricky?"No tricky words right now!":"Add some words on the parent page");return}
   g={mode:mode,tricky:!!onlyTricky,pool:pool,words:mode==="mock"?mockOrder(pool):pickWords(pool),i:0,roundStars:0,perfect:0,
@@ -845,9 +861,10 @@ function startRound(mode,onlyTricky,pool){
 function nextWord(){
   var w=g.words[g.i]; g.word=w[0]; g.emoji=w[1]; g.sentence=w[2];
   g.isRetry=!!g.seen[g.word]; g.seen[g.word]=1;
-  g.mistakes=0; g.hinted=false; g.done=false; g.typed=""; g.beeResult=""; g.fix=0; g.restartUsed=false;
+  g.mistakes=0; g.hinted=false; g.hintCount=0; g.done=false; g.typed=""; g.beeResult=""; g.fix=0; g.restartUsed=false;
   $("game").classList.toggle("bee",g.mode!=="tiles");
-  $("pic").textContent=g.emoji; clearTimeout(g.poseT); setPose($("gameCapy"),"thinking");
+  var showPic=g.mode==="tiles"||(g.mode==="bee"&&state.pics);
+  $("pic").textContent=showPic?g.emoji:"🐝"; clearTimeout(g.poseT); setPose($("gameCapy"),"thinking");
   var status=wordStatus(g.word);
   $("msg").textContent=g.isRetry?"This one came back. You can do it!":g.mode==="mock"?"Word "+(g.i+1)+". Listen carefully!":
     status==="tricky"?"Tricky word. You've got this!":status==="mastered"?"Review word. You know this one!":
@@ -892,6 +909,7 @@ function recordWord(perfect){
     toast("New sticker "+stk.e+" Daily goal reached!");
   }
 }
+function earn(n){g.roundStars+=n; state.stars+=n; save("stars",state.stars); $("roundStars").textContent=g.roundStars;}
 function advance(){stopVoice(); stopTimer(); g.i++; if(g.i>=g.total)endRound(); else nextWord();}
 
 /* ---------- fix-it practice: copy the word, then type it from memory ---------- */
@@ -998,7 +1016,10 @@ function check(){
   g.mistakes++; sfx.oops(); renderBoard();
   capyMood($("gameCapy"),"worried","wobble"); setPose($("gameCapy"),"oops");
   clearTimeout(g.poseT); g.poseT=setTimeout(function(){if(!g.done)setPose($("gameCapy"),"thinking")},1500);
-  $("msg").textContent=g.mistakes>=2?"Try a 🍊 hint!":pick(NUDGES);
+  if(g.mistakes===2){ // second miss: let her peek at the right spelling
+    $("msg").innerHTML='Peek! It’s spelled <b class="peek">'+esc(g.word)+'</b>';
+    setTimeout(function(){if(!g.done)$("msg").textContent="Your turn. You can do it!"},2600);
+  } else $("msg").textContent=g.mistakes>2?"Try a 🍊 hint!":pick(NUDGES);
   setTimeout(function(){
     if(g.done)return;
     g.slots.forEach(function(s){if(s.wrong){g.tiles[s.tile].used=false;s.tile=null;s.wrong=false}});
@@ -1013,22 +1034,29 @@ function hint(){
   var t=g.tiles.find(function(t){return !t.used&&t.ch===need});
   if(!t){for(var j=0;j<g.slots.length;j++){var o=g.slots[j];if(!o.locked&&o.tile!==null&&g.tiles[o.tile].ch===need){t=g.tiles[o.tile];o.tile=null;t.used=false;break}}}
   if(!t)return;
-  s.tile=t.id;s.locked=true;t.used=true;g.hinted=true;
+  s.tile=t.id;s.locked=true;t.used=true;g.hinted=true;g.hintCount=(g.hintCount||0)+1;
   sfx.pop(); say(need,0.8); $("msg").textContent="Bely helped with “"+need+"”";
   capyMood($("gameCapy"),"happy","jump"); renderBoard();
   if(g.slots.every(function(s){return s.tile!==null}))setTimeout(check,300);
 }
 function win(){
-  g.done=true; var perfect=g.mistakes===0&&!g.hinted, earned=perfect?2:1;
+  g.done=true;
+  var perfect=g.mistakes===0&&!g.hinted, helped=(g.hintCount||0)/g.word.length;
+  var earned=perfect?2:(helped>=0.5?0:1);   // mostly hinted = no star
   if(perfect)g.perfect++;
-  recordWord(perfect);
-  g.roundStars+=earned; $("roundStars").textContent=g.roundStars;
-  renderBoard(); sfx.yay(); confetti(18); flyStars(earned,$("pic"),$("roundStars").parentNode); clearTimeout(g.poseT); setPose($("gameCapy"),"cheer");
-  capyMood($("gameCapy"),"happy","jump");
-  $("msg").textContent=pick(CHEERS)+" "+(earned===2?"⭐⭐":"⭐");
+  recordWord(perfect);                        // hints or mistakes count as one miss, never "right"
+  if(earned)earn(earned);
+  renderBoard(); clearTimeout(g.poseT);
+  if(earned){
+    sfx.yay(); confetti(perfect?18:8); flyStars(earned,$("pic"),$("roundStars").parentNode); setPose($("gameCapy"),"cheer"); capyMood($("gameCapy"),"happy","jump");
+    $("msg").textContent=perfect?pick(CHEERS)+" ⭐⭐":"You got it! ⭐";
+  } else {
+    sfx.pop(); setPose($("gameCapy"),"thinking");
+    $("msg").textContent="Bely helped you finish this one.";
+  }
   setTimeout(function(){voiceSeq([g.word],g.word)},300);
-  if(g.mistakes>0&&!g.isRetry){
-    setTimeout(function(){$("msg").textContent="You got it! Now let's lock it in.";},1300);
+  if(!perfect&&!g.isRetry){
+    setTimeout(function(){$("msg").textContent="Now let's lock it in!";},1300);
     setTimeout(startFix,2300);
   } else setTimeout(advance,2300);
 }
@@ -1058,7 +1086,8 @@ function renderBee(){
   if(!g.done){var c=document.createElement("span");c.className="caret";t.appendChild(c)}
   var missed=g.done&&g.beeResult==="no";
   $("beeCheck").hidden=g.done; $("beeCheck").disabled=!g.typed;
-  $("beeNext").hidden=!(missed&&g.mode==="mock"&&g.strikes<3);
+  $("beeNext").hidden=!(missed&&g.mode==="mock");
+  $("beeNext").textContent=g.mode==="mock"&&g.strikes>=3?"See my certificate 🏆":"Next word ›";
   $("beeFix").hidden=!(missed&&g.mode!=="mock");
   $("beeRestart").hidden=!(g.mode==="mock"&&!g.done&&g.typed&&!g.restartUsed);
   $("kb").classList.toggle("off",g.done);
@@ -1070,7 +1099,7 @@ function beeCheck(timeUp){
   g.done=true; stopTimer();
   if(g.typed===g.word){
     g.beeResult="ok"; if(!g.isRetry)g.perfect++; recordWord(true);
-    var earned=g.isRetry?1:3; g.roundStars+=earned; g.score++; $("roundStars").textContent=g.roundStars;
+    var earned=g.isRetry?1:3; earn(earned); g.score++;
     sfx.yay(); confetti(22); capyMood($("gameCapy"),"happy","jump"); flyStars(earned,$("typed"),$("roundStars").parentNode); setPose($("gameCapy"),"cheer");
     $("msg").textContent=(g.isRetry?"You fixed it for real! ":"")+pick(CHEERS)+" "+(earned===3?"⭐⭐⭐":"⭐");
     renderBee(); renderTopInfo();
@@ -1085,7 +1114,7 @@ function beeCheck(timeUp){
     if(g.mode==="mock"){
       g.strikes++; renderTopInfo();
       $("msg").textContent=g.strikes>=3?"That was your last heart. Great try!":"Not quite. "+(3-g.strikes)+(3-g.strikes===1?" heart":" hearts")+" left.";
-      if(g.strikes>=3)setTimeout(endRound,2600);
+      if(g.strikes>=3)g.endT=setTimeout(endRound,8000);
     } else $("msg").textContent="Not quite. Let's fix it!";
     renderBee();
     setTimeout(function(){voiceSeq([g.word],g.word)},400);
@@ -1094,7 +1123,8 @@ function beeCheck(timeUp){
 /* ---------- end of round ---------- */
 function endRound(){
   stopTimer();
-  var before=state.stars; state.stars+=g.roundStars; save("stars",state.stars);
+  if(g.ended)return; g.ended=true; clearTimeout(g.endT);
+  var before=state.stars-g.roundStars; // stars were already saved word by word
   $("progressBar").style.width="100%";
   var words=activeWords(), card=$("endCard"), mock=g.mode==="mock";
   card.classList.toggle("cert",mock);
@@ -1102,11 +1132,16 @@ function endRound(){
     var best=load("mockBest",0), isBest=g.score>best; if(isBest){save("mockBest",g.score)}
     save("mockRuns",load("mockRuns",0)+1);
     var allDone=g.strikes<3;
-    $("endTitle").textContent=allDone?"Spelling Bee Champion!":"Mock Bee Certificate";
-    $("endStars").textContent="🏆";
     var who=state.kidName||"Our speller";
-    $("endText").textContent=who+" spelled "+g.score+(g.score===1?" word":" words")+" correctly at the Giraffe Spells Mock Bee on "+shortDate(dayStr())+"."+
-      (allDone?" Every word on the list!":"");
+    if(g.score===0){
+      $("endTitle").textContent="Mock Bee Practice";$("endStars").textContent="🌱";
+      $("endText").textContent=who+" practiced at the Giraffe Spells Mock Bee on "+shortDate(dayStr())+". Every champion starts somewhere. Let’s fix these words and try again!";
+    } else {
+      $("endTitle").textContent=allDone?"Spelling Bee Champion!":"Mock Bee Certificate";
+      $("endStars").textContent="🏆";
+      $("endText").textContent=who+" spelled "+g.score+(g.score===1?" word":" words")+" correctly at the Giraffe Spells Mock Bee on "+shortDate(dayStr())+"."+
+        (allDone?" Every word on the list!":"");
+    }
   } else {
     var per=g.mode==="bee"?3:2, r=g.roundStars/(g.total*per);
     $("endTitle").textContent=r>=.85?"Super speller!":r>=.6?"Great job!":"Nice work!";
@@ -1122,7 +1157,7 @@ function endRound(){
   var sk=streak(), extra="";
   if(mock){
     var pb=load("mockBest",0);
-    extra+='<div class="line">'+(g.score>=pb&&g.score>0&&isBest?"🎉 New personal best!":"Personal best: "+pb+(pb===1?" word":" words"))+'</div>';
+    if(pb>0)extra+='<div class="line">'+(isBest?"🎉 New personal best!":"Personal best: "+pb+(pb===1?" word":" words"))+'</div>';
   }
   if(g.newSticker){
     extra+='<div class="line"><span class="slap">'+g.newSticker.e+'</span> New sticker! You reached today’s goal!</div>';
@@ -1133,7 +1168,7 @@ function endRound(){
   }
   if(g.missed.length){
     extra+='<div class="line">Words to practice again<div class="chips">'+g.missed.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join("")+'</div>'+
-      '<button class="btn" id="practiceMissed" type="button" style="margin-top:10px">Fix these words ✍️</button></div>';
+      '<button class="btn primary big" id="practiceMissed" type="button" style="margin-top:12px">Fix these words ✍️</button></div>';
   }
   $("endExtra").innerHTML=extra;
   var pm=$("practiceMissed"); if(pm){var missedWords=g.pool.filter(function(w){return g.missed.indexOf(w[0])>-1});
@@ -1164,7 +1199,7 @@ function openParent(){
 function renderParent(){
   var words=activeWords();
   $("pMastered").textContent=masteredCount()+"/"+words.length; $("pTricky").textContent=trickyWords().length; $("pDays").textContent=state.days.length;
-  $("beeDate").value=state.beeDate; $("goalSel").value=String(state.goal); $("kidName").value=state.kidName;
+  $("beeDate").value=state.beeDate; $("goalSel").value=String(state.goal); $("kidName").value=state.kidName; $("picsChk").checked=!!state.pics;
   $("listBee").checked=state.list!=="custom"; $("listCustom").checked=state.list==="custom";
   $("customWords").value=state.custom.join("\n"); $("customN").textContent=state.custom.length;
   var order={tricky:0,learning:1,"new":2,mastered:3}, label={tricky:"Tricky",learning:"Learning","new":"New",mastered:"Mastered"};
@@ -1180,6 +1215,7 @@ $("beeBtn").addEventListener("click",function(){startRound("bee")});
 $("mockBtn").addEventListener("click",function(){startRound("mock")});
 $("beeFix").addEventListener("click",startFix);
 $("beeRestart").addEventListener("click",function(){if(!g||g.done)return;g.typed="";g.restartUsed=true;sfx.back();$("msg").textContent="Starting over. Take your time!";renderBee()});
+$("picsChk").addEventListener("change",function(){state.pics=this.checked;save("pics",state.pics);toast(state.pics?"Picture clues on in Bee Mode":"Picture clues off, like the real bee")});
 $("kidName").addEventListener("change",function(){state.kidName=this.value.trim().slice(0,24);save("kidName",state.kidName);toast(state.kidName?"Name saved":"Name cleared")});
 $("trickyBtn").addEventListener("click",function(){startRound("tiles",true)});
 $("stickersBtn").addEventListener("click",openStickers);
@@ -1194,7 +1230,7 @@ $("hintBtn").addEventListener("click",hint);
 $("clearBtn").addEventListener("click",undo);
 $("kb").addEventListener("click",function(e){var b=e.target.closest(".key");if(!b)return;b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit");beeKey(b.dataset.k)});
 $("beeCheck").addEventListener("click",beeCheck);
-$("beeNext").addEventListener("click",advance);
+$("beeNext").addEventListener("click",function(){if(g.mode==="mock"&&g.strikes>=3)endRound();else advance()});
 $("homeBtn").addEventListener("click",function(){stopVoice();stopTimer();renderCapys();show("home")});
 $("toHomeBtn").addEventListener("click",function(){renderCapys();show("home")});
 $("againBtn").addEventListener("click",function(){startRound(g.mode,g.tricky&&trickyWords().length>0)});
@@ -1216,23 +1252,32 @@ document.querySelectorAll('input[name="list"]').forEach(function(rb){rb.addEvent
   state.list=this.value;save("list",state.list);renderParent();toast(state.list==="custom"?"Playing My words":"Playing the 3rd grade list");
 })});
 $("saveWords").addEventListener("click",function(){
-  var seen={}, list=$("customWords").value.toLowerCase().split(/[\s,;]+/).map(function(w){return w.replace(/[^a-z]/g,"")})
-    .filter(function(w){if(w.length<2||w.length>20||seen[w])return false;seen[w]=1;return true}).slice(0,100);
+  var seen={}, list=[], skipped=[];
+  $("customWords").value.split(/[\n,;]+/).forEach(function(raw){
+    var w=raw.trim().toLowerCase().replace(/[’'.!?]/g,""); if(!w)return;
+    if(!/^[a-z]{2,20}$/.test(w)){skipped.push(raw.trim());return}
+    if(!seen[w]&&list.length<100){seen[w]=1;list.push(w)}
+  });
+  var note=$("wordsNote"); note.hidden=!skipped.length;
+  if(skipped.length)note.textContent="Skipped: "+skipped.slice(0,6).join(", ")+(skipped.length>6?"…":"")+". Use single words with letters only (no spaces).";
   state.custom=list;save("custom",list);
   if(!list.length&&state.list==="custom"){state.list="bee";save("list","bee")}
   renderParent();toast(list.length?("Saved "+list.length+" "+(list.length===1?"word":"words")):"My words cleared");
 });
 $("resetBtn").addEventListener("click",function(){
-  if(!resetArmed){resetArmed=true;this.textContent="Tap again to reset";var btn=this;setTimeout(function(){resetArmed=false;btn.textContent="Reset progress"},3000);return}
+  var btn=this;
+  if(!resetArmed){resetArmed=true;btn.classList.add("armed");btn.textContent="Tap again to erase everything";
+    setTimeout(function(){resetArmed=false;btn.classList.remove("armed");btn.textContent="Reset progress…"},4000);return}
+  btn.classList.remove("armed");
   ["stars","stats","days","stickers","today","acc","mastered"].forEach(function(k){try{localStorage.removeItem("capy:"+k)}catch(e){}});
   state.stars=0;state.stats={};state.days=[];state.stickers=[];state.today={d:"",n:0};state.acc="orange";
-  resetArmed=false;this.textContent="Reset progress";renderParent();renderCapys();toast("Progress reset");
+  resetArmed=false;btn.textContent="Reset progress…";renderParent();renderCapys();toast("Progress reset");
 });
 document.addEventListener("keydown",function(e){
   if(!g||!$("game").classList.contains("active"))return;
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(g.mode!=="tiles"||g.fix){
-    if(e.key==="Enter"){e.preventDefault();if(!g.done)beeCheck();else if(g.beeResult==="no"){if(g.mode==="mock"){if(g.strikes<3)advance()}else startFix()}return}
+    if(e.key==="Enter"){e.preventDefault();if(!g.done)beeCheck();else if(g.beeResult==="no"){if(g.mode==="mock"){if(g.strikes<3)advance();else endRound()}else startFix()}return}
     if(e.key==="Backspace"){e.preventDefault();beeKey("back");return}
     var kk=(e.key||"").toLowerCase(); if(kk.length===1&&kk>="a"&&kk<="z")beeKey(kk);
     return;
