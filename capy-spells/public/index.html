@@ -322,6 +322,44 @@ body.has-tabs .app{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   .mode .mi{width:46px;height:46px}
 }
 @media (min-width:601px){#home{max-width:640px}}
+/* ---------- other tabs + parent page, same design as home ---------- */
+.tabscreen,#parent{align-items:stretch}
+@media (min-width:601px){.tabscreen,#parent{max-width:640px}}
+.tabscreen .page-title,#parent .page-title{text-align:left;color:#4a2a14;text-shadow:none;font-size:clamp(28px,7.8vw,52px);margin:4px 0 4px;letter-spacing:-.6px}
+.tabscreen .subtitle,#parent .subtitle{text-align:left;color:#5a3a24;font-size:clamp(15px,4.2vw,19px);margin:0 0 14px}
+#dress .scene-card{border-radius:28px;box-shadow:none;margin-bottom:16px}
+@media (max-width:600px){#dress .scene-card{height:auto;aspect-ratio:3/2}#dress .scene-inner{width:100%;left:0}}
+@media (max-width:600px) and (max-height:700px){#dress .scene-card{width:min(100%,calc(26vh*1.5));align-self:center}}
+.dress{margin-top:0}
+.acc-btn{background:#fffaf0;border:2px solid #8a7462;border-radius:20px}
+.acc-btn.locked{border-color:#d9d7b8;background:#f6f1e1}
+.acc-btn.sel{background:#fbbb3b;border-color:#fbbb3b}
+.acc-btn .check{background:#4a2a14;box-shadow:0 0 0 3px #fbbb3b}
+.acc-btn .lock{color:#8a7462}
+.acc-btn .need{color:#4a2a14}
+.stat-row{margin-top:4px}
+.stat{background:#fffaf0;border:2px solid #d9d7b8;box-shadow:none;border-radius:18px}
+.stat b{color:#4a2a14}
+.stat span{color:#5a3a24}
+.book{background:#fffaf0;border:2px solid #8a7462;box-shadow:none;border-radius:24px}
+.stk{background:#fde9bf}
+.stk small{color:#5a3a24}
+.stk.empty{border-color:#d9d7b8;color:#a89a80}
+.progress-card{background:#fffaf0;border:2px solid #8a7462;border-radius:20px;padding:14px 16px 16px;margin-top:12px}
+.progress-card .row{color:#4a2a14;font-size:clamp(17px,4.6vw,22px)}
+.progress-card .row b{font-weight:700}
+.progress-card .bar{height:12px;background:#dde4c6;margin-top:10px}
+.progress-card .bar>i{background:#86ad66}
+.progress-card .row2{color:#5a3a24}
+#progress .countdown{background:#fde9bf;border-radius:18px}
+.linkbtn{background:#fbbb3b;color:#4a2a14;box-shadow:none;border-radius:16px}
+#trickyTxt,#streakTxt{color:#5a3a24}
+.footer{margin-top:18px}
+.parent-link{color:#5a3a24}
+.panel{background:#fffaf0;border:2px solid #d9d7b8;box-shadow:none;border-radius:20px}
+.panel h3{color:#4a2a14}
+#parent .stat-row{margin-top:10px}
+#parent .topbar .icon-btn,.tabscreen .topbar .icon-btn{background:#fffaf0;border:2px solid #d9d7b8;box-shadow:none;border-radius:16px}
 /* end extras */
 .end-extra{margin-top:12px;display:grid;gap:10px}
 .end-extra .line{background:#f7f2df;border-radius:16px;padding:10px 14px;font-size:19px;font-weight:500}
