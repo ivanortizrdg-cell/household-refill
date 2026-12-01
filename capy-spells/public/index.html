@@ -180,8 +180,8 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 @keyframes blink{50%{opacity:0}}
 .typed.ok{color:#3f7a26;border-color:var(--good)}
 .typed.no{color:#b2452f;border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:3px}
-.answer{margin-top:10px;text-align:center;font-size:clamp(17px,4.6vw,21px);color:var(--ink-soft)}
-.answer .word{display:block;font-size:clamp(34px,10vw,52px);font-weight:700;color:var(--ink);letter-spacing:.06em}
+.answer{margin-top:6px;text-align:center;font-size:clamp(16px,4.3vw,21px);color:var(--ink-soft);line-height:1.15}
+.answer .word{display:block;font-size:clamp(30px,8.6vw,52px);font-weight:700;color:var(--ink);letter-spacing:.06em}
 .answer .x{color:#c0452c;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .kb{width:100%;max-width:660px;margin-top:12px;display:flex;flex-direction:column;gap:clamp(6px,1.6vw,10px)}
 .kb .r{display:flex;gap:clamp(4px,1.2vw,8px);justify-content:center}
@@ -192,6 +192,41 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 .kb.off{display:none}
 .bee-actions{display:flex;gap:12px;justify-content:center;margin-top:14px;width:100%}
 .bee-actions .btn{min-width:min(100%,260px);justify-content:center}
+
+#game.mock .key[data-k="back"]{display:none}
+.mock-info{font-size:clamp(17px,4.6vw,22px);flex:1;justify-content:center;max-width:360px}
+.timer{height:10px;background:#efe3cf;border-radius:999px;overflow:hidden;margin-top:10px}
+.timer>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8fd07a,#5cbf5a);border-radius:999px;transition:width .25s linear}
+.timer>i.low{background:linear-gradient(90deg,#ffb36b,#e8826c)}
+.hidden-word{color:#c7b08f;letter-spacing:.25em}
+.bee-actions{flex-wrap:wrap}
+.end-card.cert{border:3px solid #e9b949;box-shadow:0 0 0 6px #fff4d6,0 0 0 8px #e9b949,0 12px 24px rgba(120,80,40,.12)}
+.end-card.cert h2{font-size:clamp(28px,7.5vw,40px)}
+.end-card.cert #endText{color:var(--ink);font-size:clamp(19px,5vw,22px);font-weight:500}
+
+/* short phones: keep the whole spelling area on one screen */
+@media (max-height:720px) and (max-width:600px){
+  .key{height:44px}
+  .typed{min-height:50px;margin-top:8px}
+  .bee-actions{margin-top:10px}
+  .bee-actions .btn.big{min-height:54px;padding:10px 26px;font-size:23px}
+  #game.bee .prompt .pic{font-size:40px}
+  #game.bee .game-capy{width:min(19vw,150px)}
+}
+/* iPad (and big screens) in landscape: Bely and the word on the left, spelling on the right */
+@media (min-width:900px) and (orientation:landscape){
+  #game.screen.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:32px;align-items:start;align-content:start;max-width:1120px}
+  #game .topbar{grid-column:1/-1}
+  #game .stage{grid-column:1;grid-row:2;margin-top:16px}
+  #game .hear-row{grid-column:1;grid-row:3}
+  #game .game-capy,#game.bee .game-capy{width:min(17vw,210px)}
+  #game .prompt .pic,#game.bee .prompt .pic{font-size:clamp(60px,6vw,88px)}
+  #game .bee-area{grid-column:2;grid-row:2/span 3}
+  #game .slots{grid-column:2;grid-row:2;margin-top:24px}
+  #game .tray{grid-column:2;grid-row:3}
+  #game .tools{grid-column:2;grid-row:4}
+  #game .typed{margin-top:16px}
+}
 
 /* end extras */
 .end-extra{margin-top:12px;display:grid;gap:10px}
@@ -313,6 +348,8 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="start alt" id="beeBtn"><span class="bee" aria-hidden="true">🎤</span><span class="lbl">Bee Mode<span class="sub">Spell from memory, like the real bee</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="start alt" id="mockBtn"><span class="bee" aria-hidden="true">🏆</span><span class="lbl">Mock Bee<span class="sub" id="mockSub">3 hearts · real bee rules</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="countdown" id="countdown" hidden></div>
     <div class="progress-card">
       <div class="row"><b>Today</b><span><span id="todayCount">0</span> / <span id="todayGoal">10</span> words</span></div>
@@ -335,7 +372,8 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
   <section class="screen" id="game">
     <div class="topbar">
       <button class="icon-btn" id="homeBtn" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></button>
-      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+      <div class="progress" id="progressWrap" aria-hidden="true"><i id="progressBar"></i></div>
+      <span class="pill mock-info" id="mockInfo" hidden></span>
       <span class="pill" aria-label="Stars this round"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z" fill="#f7c531" stroke="#e0a91b" stroke-width="1.2" stroke-linejoin="round"/></svg> <span id="roundStars">0</span></span>
     </div>
     <div class="stage">
@@ -343,6 +381,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <div class="prompt">
         <div class="pic" id="pic" aria-hidden="true">🐱</div>
         <div class="msg" id="msg" aria-live="polite">Tap the ear to hear the word</div>
+        <div class="timer" id="timer" hidden aria-hidden="true"><i id="timerBar"></i></div>
       </div>
     </div>
     <div class="hear-row">
@@ -354,7 +393,9 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <div class="answer" id="answer" hidden></div>
       <div class="kb" id="kb" aria-label="Letter keyboard"></div>
       <div class="bee-actions">
+        <button class="btn big" id="beeRestart" hidden>↺ Start over</button>
         <button class="btn primary big" id="beeCheck">Check ✓</button>
+        <button class="btn primary big" id="beeFix" hidden>Fix it ✍️</button>
         <button class="btn primary big" id="beeNext" hidden>Next word ›</button>
       </div>
     </div>
@@ -369,7 +410,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
   <!-- END -->
   <section class="screen" id="end">
     <div class="scene-card spring" id="springCapy"></div>
-    <div class="end-card">
+    <div class="end-card" id="endCard">
       <h2 id="endTitle">Amazing!</h2>
       <div class="end-stars" id="endStars">⭐⭐⭐</div>
       <p id="endText"></p>
@@ -413,6 +454,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       </div>
       <div class="panel">
         <h3>Spelling bee</h3>
+        <div class="field"><label for="kidName">Speller’s name (for the certificate)</label><input id="kidName" maxlength="24" autocomplete="off" placeholder="First name"></div>
         <div class="field"><label for="beeDate">Bee date</label><input type="date" id="beeDate"></div>
         <div class="field"><label for="goalSel">Words per day for a sticker</label>
           <select id="goalSel"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
@@ -524,7 +566,7 @@ function load(k,d){try{var v=localStorage.getItem("capy:"+k);return v===null?d:J
 function save(k,v){try{localStorage.setItem("capy:"+k,JSON.stringify(v))}catch(e){}}
 var state = {stars:load("stars",0), acc:load("acc","orange"), muted:load("muted",false),
   stats:load("stats",null), days:load("days",[]), stickers:load("stickers",[]), today:load("today",{d:"",n:0}),
-  goal:load("goal",10), beeDate:load("beeDate",""), list:load("list","bee"), custom:load("custom",[])};
+  goal:load("goal",10), beeDate:load("beeDate",""), list:load("list","bee"), custom:load("custom",[]), kidName:load("kidName","")};
 if(!ACCS.some(function(a){return a.id===state.acc}))state.acc="orange";
 if(!state.stats){ // carry over progress from the first version (one perfect = mastered)
   state.stats={}; var oldM=load("mastered",{});
@@ -736,6 +778,7 @@ function renderCapys(){
   $("todayMeter").style.width=Math.min(100,n/state.goal*100)+"%";
   var sk=streak(), gotToday=state.stickers.some(function(x){return x.d===dayStr()});
   $("streakTxt").textContent=gotToday?("🔥 "+sk+"-day streak · sticker earned!"):sk?("🔥 "+sk+"-day streak"):"Practice today to start a streak!";
+  var mb=load("mockBest",0); $("mockSub").textContent=mb?("3 hearts · your best: "+mb+(mb===1?" word":" words")):"3 hearts · real bee rules";
   renderCountdown(); renderAccs();
 }
 function renderCountdown(){
@@ -783,27 +826,36 @@ function pickWords(pool){
   take=take.concat(done.slice(0,n-take.length));
   return shuffle(take);
 }
-function startRound(mode,onlyTricky){
+function mockOrder(pool){ // easier words first, like real bee rounds
+  var groups=[[],[],[]];
+  shuffle(pool).forEach(function(w){var L=w[0].length;groups[L<=5?0:L<=7?1:2].push(w)});
+  return groups[0].concat(groups[1],groups[2]);
+}
+function startRound(mode,onlyTricky,pool){
   audio();
-  var pool=onlyTricky?trickyWords():activeWords();
+  pool=pool||(onlyTricky?trickyWords():activeWords());
   if(!pool.length){toast(onlyTricky?"No tricky words right now!":"Add some words on the parent page");return}
-  g={mode:mode,tricky:!!onlyTricky,words:pickWords(pool),i:0,roundStars:0,perfect:0,newMastered:0,missed:[],newSticker:null,goalHit:false};
+  g={mode:mode,tricky:!!onlyTricky,pool:pool,words:mode==="mock"?mockOrder(pool):pickWords(pool),i:0,roundStars:0,perfect:0,
+     newMastered:0,missed:[],newSticker:null,seen:{},requeued:{},strikes:0,score:0};
   g.total=g.words.length;
-  $("game").classList.toggle("bee",mode==="bee");
+  $("game").classList.toggle("mock",mode==="mock");
   $("roundStars").textContent="0";
   preloadRound(); show("game"); nextWord();
 }
 function nextWord(){
   var w=g.words[g.i]; g.word=w[0]; g.emoji=w[1]; g.sentence=w[2];
-  g.mistakes=0; g.hinted=false; g.done=false; g.typed=""; g.beeResult="";
+  g.isRetry=!!g.seen[g.word]; g.seen[g.word]=1;
+  g.mistakes=0; g.hinted=false; g.done=false; g.typed=""; g.beeResult=""; g.fix=0; g.restartUsed=false;
+  $("game").classList.toggle("bee",g.mode!=="tiles");
   $("pic").textContent=g.emoji; clearTimeout(g.poseT); setPose($("gameCapy"),"thinking");
   var status=wordStatus(g.word);
-  $("msg").textContent=status==="tricky"?"Tricky word. You've got this!":status==="mastered"?"Review word. You know this one!":
+  $("msg").textContent=g.isRetry?"This one came back. You can do it!":g.mode==="mock"?"Word "+(g.i+1)+". Listen carefully!":
+    status==="tricky"?"Tricky word. You've got this!":status==="mastered"?"Review word. You know this one!":
     g.mode==="bee"?"Listen, then type the word":"Listen and spell the word";
   $("sentenceBtn").disabled=!g.sentence;
-  $("progressBar").style.width=(g.i/g.total*100)+"%";
+  renderTopInfo();
   $("answer").hidden=true;
-  if(g.mode==="bee")renderBee();
+  if(g.mode!=="tiles")renderBee();
   else{
     var letters=g.word.split(""), abc="abcdefghijklmnopqrstuvwxyz";
     for(var k=0;k<EXTRA;k++){var c;do{c=pick(abc.split(""))}while(letters.indexOf(c)>-1&&Math.random()<.85);letters.push(c)}
@@ -811,12 +863,22 @@ function nextWord(){
     g.slots=g.word.split("").map(function(){return{tile:null,locked:false}});
     renderBoard();
   }
-  setTimeout(function(){if(g&&!g.done)speakWord()},350);
+  stopTimer();
+  setTimeout(function(){if(g&&!g.done){speakWord();if(g.mode==="mock")startTimer()}},350);
+}
+function renderTopInfo(){
+  var mock=g.mode==="mock";
+  $("progressWrap").hidden=mock; $("mockInfo").hidden=!mock;
+  if(mock){
+    var hearts="";for(var i=0;i<3;i++)hearts+=i<3-g.strikes?"❤️":"🤍";
+    $("mockInfo").textContent="Word "+(g.i+1)+" · "+hearts;
+  } else $("progressBar").style.width=(g.i/g.total*100)+"%";
 }
 function speakWord(){ if(state.muted){$("msg").textContent="Sound is off. Turn it on to hear the word";return} voiceSeq([g.word],g.word); capyMood($("gameCapy"),null,"wobble"); }
 
 /* a finished word: update its record, today's count, streak and sticker */
 function recordWord(perfect){
+  if(g.isRetry)return; // a word coming back for another go doesn't change its record twice
   var s=st(g.word), wasMastered=s.s>=2;
   if(perfect){s.r++;s.s++}else{s.x++;s.s=0;if(g.missed.indexOf(g.word)<0)g.missed.push(g.word)}
   save("stats",state.stats);
@@ -830,8 +892,59 @@ function recordWord(perfect){
     toast("New sticker "+stk.e+" Daily goal reached!");
   }
 }
-function advance(){stopVoice(); g.i++; if(g.i>=g.total)endRound(); else nextWord();}
+function advance(){stopVoice(); stopTimer(); g.i++; if(g.i>=g.total)endRound(); else nextWord();}
 
+/* ---------- fix-it practice: copy the word, then type it from memory ---------- */
+function requeue(){
+  if(g.requeued[g.word]||g.mode==="mock")return;
+  g.requeued[g.word]=1;
+  g.words.splice(Math.min(g.words.length,g.i+4),0,[g.word,g.emoji,g.sentence]); g.total=g.words.length;
+}
+function startFix(){
+  g.fix=1; g.done=false; g.typed=""; g.beeResult="";
+  $("game").classList.add("bee");
+  setPose($("gameCapy"),"thinking");
+  showFixPrompt();
+  setTimeout(function(){voiceSeq([g.word],g.word)},250);
+  renderBee();
+}
+function showFixPrompt(){
+  var ans=$("answer"); ans.hidden=false;
+  if(g.fix===1){
+    $("msg").textContent="Fix-it time! Copy the word ✍️ (1 of 2)";
+    ans.innerHTML='Copy it<span class="word">'+esc(g.word)+'</span>';
+  } else {
+    $("msg").textContent="Now type it from memory 🙈 (2 of 2)";
+    ans.innerHTML='The word is hiding!<span class="word hidden-word">'+g.word.split("").map(function(){return "•"}).join("")+'</span>';
+  }
+}
+function fixCheck(){
+  if(g.typed===g.word){
+    if(g.fix===1){g.fix=2;g.typed="";sfx.pop();bump($("answer"));showFixPrompt();renderBee();return}
+    g.fix=0; g.done=true; g.beeResult="ok"; g.fixed=true;
+    sfx.yay(); confetti(14); setPose($("gameCapy"),"cheer"); capyMood($("gameCapy"),"happy","jump");
+    $("msg").textContent="Fixed it! 🔧✨"+(g.requeued[g.word]?"":" It'll come back soon.");
+    requeue(); $("answer").hidden=true; renderBee();
+    setTimeout(advance,1500);
+  } else {
+    sfx.oops(); capyMood($("gameCapy"),"worried","wobble");
+    g.fix=1; g.typed=""; showFixPrompt(); $("msg").textContent="Let's look again and copy it ✍️ (1 of 2)"; renderBee();
+  }
+}
+
+/* ---------- mock bee timer ---------- */
+var TIME_LIMIT=60;
+function startTimer(){
+  stopTimer(); g.tLeft=TIME_LIMIT; var bar=$("timerBar"); $("timer").hidden=false;
+  bar.style.width="100%"; bar.classList.remove("low");
+  g.timer=setInterval(function(){
+    if(!g||g.done){stopTimer();return}
+    g.tLeft-=0.25; bar.style.width=Math.max(0,g.tLeft/TIME_LIMIT*100)+"%";
+    if(g.tLeft<=10)bar.classList.add("low");
+    if(g.tLeft<=0){stopTimer();toast("Time's up!");beeCheck(true)}
+  },250);
+}
+function stopTimer(){if(g&&g.timer){clearInterval(g.timer);g.timer=null} if(g&&g.mode!=="mock")$("timer").hidden=true}
 /* ---------- letter tiles mode ---------- */
 function renderBoard(){
   var sl=$("slots");sl.innerHTML="";sl.classList.toggle("many",g.word.length>7);
@@ -914,7 +1027,10 @@ function win(){
   capyMood($("gameCapy"),"happy","jump");
   $("msg").textContent=pick(CHEERS)+" "+(earned===2?"⭐⭐":"⭐");
   setTimeout(function(){voiceSeq([g.word],g.word)},300);
-  setTimeout(advance,2300);
+  if(g.mistakes>0&&!g.isRetry){
+    setTimeout(function(){$("msg").textContent="You got it! Now let's lock it in.";},1300);
+    setTimeout(startFix,2300);
+  } else setTimeout(advance,2300);
 }
 
 /* ---------- bee mode (type from memory) ---------- */
@@ -926,9 +1042,9 @@ function buildKb(){
   }).join("");
 }
 function beeKey(k){
-  if(!g||g.mode!=="bee"||g.done)return; audio();
+  if(!g||g.mode==="tiles"&&!g.fix||g.done)return; audio();
   g.added=false;
-  if(k==="back"){if(!g.typed)return;g.typed=g.typed.slice(0,-1);sfx.back()}
+  if(k==="back"){if(g.mode==="mock"||!g.typed)return;g.typed=g.typed.slice(0,-1);sfx.back()}
   else if(g.typed.length<20){g.typed+=k;g.added=true;sfx.pop()}
   renderBee();
 }
@@ -940,62 +1056,93 @@ function renderBee(){
   g.added=false;
   if(!g.typed&&!g.done){var ph=document.createElement("span");ph.className="ph";ph.textContent="Type the word";t.appendChild(ph)}
   if(!g.done){var c=document.createElement("span");c.className="caret";t.appendChild(c)}
-  $("beeCheck").hidden=g.done; $("beeCheck").disabled=!g.typed; $("beeNext").hidden=!(g.done&&g.beeResult==="no");
+  var missed=g.done&&g.beeResult==="no";
+  $("beeCheck").hidden=g.done; $("beeCheck").disabled=!g.typed;
+  $("beeNext").hidden=!(missed&&g.mode==="mock"&&g.strikes<3);
+  $("beeFix").hidden=!(missed&&g.mode!=="mock");
+  $("beeRestart").hidden=!(g.mode==="mock"&&!g.done&&g.typed&&!g.restartUsed);
   $("kb").classList.toggle("off",g.done);
 }
-function beeCheck(){
-  if(!g||g.done||!g.typed)return;
-  g.done=true;
+function beeCheck(timeUp){
+  if(!g||g.done)return;
+  if(!g.typed&&!timeUp)return;
+  if(g.fix){fixCheck();return}
+  g.done=true; stopTimer();
   if(g.typed===g.word){
-    g.beeResult="ok"; g.perfect++; recordWord(true);
-    g.roundStars+=3; $("roundStars").textContent=g.roundStars;
-    sfx.yay(); confetti(22); capyMood($("gameCapy"),"happy","jump"); flyStars(3,$("typed"),$("roundStars").parentNode); setPose($("gameCapy"),"cheer");
-    $("msg").textContent=pick(CHEERS)+" ⭐⭐⭐";
-    renderBee();
+    g.beeResult="ok"; if(!g.isRetry)g.perfect++; recordWord(true);
+    var earned=g.isRetry?1:3; g.roundStars+=earned; g.score++; $("roundStars").textContent=g.roundStars;
+    sfx.yay(); confetti(22); capyMood($("gameCapy"),"happy","jump"); flyStars(earned,$("typed"),$("roundStars").parentNode); setPose($("gameCapy"),"cheer");
+    $("msg").textContent=(g.isRetry?"You fixed it for real! ":"")+pick(CHEERS)+" "+(earned===3?"⭐⭐⭐":"⭐");
+    renderBee(); renderTopInfo();
     setTimeout(function(){voiceSeq([g.word],g.word)},300);
     setTimeout(advance,2300);
   } else {
     g.beeResult="no"; recordWord(false);
     sfx.oops(); capyMood($("gameCapy"),"worried","wobble"); setPose($("gameCapy"),"oops");
-    $("msg").textContent="Not quite. Let's learn this one!";
     var ans=$("answer"); ans.hidden=false;
-    ans.innerHTML='It’s spelled<span class="word">'+g.word.split("").map(function(ch,i){
+    ans.innerHTML=(g.typed?"It’s spelled":"Time’s up! It’s spelled")+'<span class="word">'+g.word.split("").map(function(ch,i){
       return '<span'+(g.typed[i]!==ch?' class="x"':'')+'>'+esc(ch)+'</span>'}).join("")+'</span>';
+    if(g.mode==="mock"){
+      g.strikes++; renderTopInfo();
+      $("msg").textContent=g.strikes>=3?"That was your last heart. Great try!":"Not quite. "+(3-g.strikes)+(3-g.strikes===1?" heart":" hearts")+" left.";
+      if(g.strikes>=3)setTimeout(endRound,2600);
+    } else $("msg").textContent="Not quite. Let's fix it!";
     renderBee();
     setTimeout(function(){voiceSeq([g.word],g.word)},400);
   }
 }
-
 /* ---------- end of round ---------- */
 function endRound(){
+  stopTimer();
   var before=state.stars; state.stars+=g.roundStars; save("stars",state.stars);
   $("progressBar").style.width="100%";
-  var per=g.mode==="bee"?3:2, r=g.roundStars/(g.total*per);
-  $("endTitle").textContent=r>=.85?"Super speller!":r>=.6?"Great job!":"Nice work!";
-  $("endStars").textContent=r>=.85?"⭐⭐⭐":r>=.6?"⭐⭐":"⭐";
-  var words=activeWords();
-  $("endText").textContent="You earned "+g.roundStars+" stars! "+g.perfect+" of "+g.total+" spelled perfectly."+
-    " "+masteredCount()+"/"+words.length+" words mastered"+(g.newMastered?" (+"+g.newMastered+" new!)":"")+".";
+  var words=activeWords(), card=$("endCard"), mock=g.mode==="mock";
+  card.classList.toggle("cert",mock);
+  if(mock){
+    var best=load("mockBest",0), isBest=g.score>best; if(isBest){save("mockBest",g.score)}
+    save("mockRuns",load("mockRuns",0)+1);
+    var allDone=g.strikes<3;
+    $("endTitle").textContent=allDone?"Spelling Bee Champion!":"Mock Bee Certificate";
+    $("endStars").textContent="🏆";
+    var who=state.kidName||"Our speller";
+    $("endText").textContent=who+" spelled "+g.score+(g.score===1?" word":" words")+" correctly at the Giraffe Spells Mock Bee on "+shortDate(dayStr())+"."+
+      (allDone?" Every word on the list!":"");
+  } else {
+    var per=g.mode==="bee"?3:2, r=g.roundStars/(g.total*per);
+    $("endTitle").textContent=r>=.85?"Super speller!":r>=.6?"Great job!":"Nice work!";
+    $("endStars").textContent=r>=.85?"⭐⭐⭐":r>=.6?"⭐⭐":"⭐";
+    $("endText").textContent="You earned "+g.roundStars+" stars! "+g.perfect+" spelled perfectly on the first try."+
+      " "+masteredCount()+"/"+words.length+" words mastered"+(g.newMastered?" (+"+g.newMastered+" new!)":"")+".";
+  }
   var newly=ACCS.filter(function(a){return a.need>before&&a.need<=state.stars});
   var un=$("unlock");
   if(newly.length){un.hidden=false;un.innerHTML='<img src="img/acc-'+newly[newly.length-1].id+'.png" alt="">New for Bely: '+newly.map(function(a){return a.name}).join(", ")+"!"}
   else{var nx=ACCS.find(function(a){return a.need>state.stars});
-    if(nx){un.hidden=false;un.innerHTML='<img src="img/acc-'+nx.id+'.png" alt="">'+(nx.need-state.stars)+" more stars to unlock the "+nx.name.toLowerCase()}else un.hidden=true}
+    if(nx){un.hidden=false;un.innerHTML='<img src="img/acc-'+nx.id+'.png" alt="">'+(nx.need-state.stars)+(nx.need-state.stars===1?" more star":" more stars")+" to unlock the "+nx.name.toLowerCase()}else un.hidden=true}
   var sk=streak(), extra="";
+  if(mock){
+    var pb=load("mockBest",0);
+    extra+='<div class="line">'+(g.score>=pb&&g.score>0&&isBest?"🎉 New personal best!":"Personal best: "+pb+(pb===1?" word":" words"))+'</div>';
+  }
   if(g.newSticker){
     extra+='<div class="line"><span class="slap">'+g.newSticker.e+'</span> New sticker! You reached today’s goal!</div>';
     if([3,7,14,21,30,50,100].indexOf(sk)>-1)extra+='<div class="line">🔥 '+sk+' days in a row! Amazing!</div>';
-  } else {
+  } else if(!mock){
     var left=state.goal-todayCount();
     extra+='<div class="line">'+(left>0?left+" more "+(left===1?"word":"words")+" today for a sticker":"🔥 "+sk+"-day streak")+'</div>';
   }
-  if(g.missed.length)extra+='<div class="line">Words to practice again<div class="chips">'+g.missed.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join("")+'</div></div>';
+  if(g.missed.length){
+    extra+='<div class="line">Words to practice again<div class="chips">'+g.missed.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join("")+'</div>'+
+      '<button class="btn" id="practiceMissed" type="button" style="margin-top:10px">Fix these words ✍️</button></div>';
+  }
   $("endExtra").innerHTML=extra;
-  $("springCapy").innerHTML=sceneHTML($("endTitle").textContent,"cheer");
-  show("end"); sfx.win(); confetti(g.newSticker?60:40);
+  var pm=$("practiceMissed"); if(pm){var missedWords=g.pool.filter(function(w){return g.missed.indexOf(w[0])>-1});
+    pm.addEventListener("click",function(){startRound("bee",false,missedWords)})}
+  $("againBtn").textContent=mock?"Try the Mock Bee again":"Play again";
+  $("springCapy").innerHTML=sceneHTML(mock?(g.score+(g.score===1?" word!":" words!")):$("endTitle").textContent,"cheer");
+  show("end"); sfx.win(); confetti(g.newSticker||mock?60:40);
   renderCapys();
 }
-
 /* ---------- sticker book ---------- */
 function openStickers(){
   $("stStreak").textContent=streak(); $("stDays").textContent=state.days.length; $("stCount").textContent=state.stickers.length; $("stGoal").textContent=state.goal;
@@ -1017,7 +1164,7 @@ function openParent(){
 function renderParent(){
   var words=activeWords();
   $("pMastered").textContent=masteredCount()+"/"+words.length; $("pTricky").textContent=trickyWords().length; $("pDays").textContent=state.days.length;
-  $("beeDate").value=state.beeDate; $("goalSel").value=String(state.goal);
+  $("beeDate").value=state.beeDate; $("goalSel").value=String(state.goal); $("kidName").value=state.kidName;
   $("listBee").checked=state.list!=="custom"; $("listCustom").checked=state.list==="custom";
   $("customWords").value=state.custom.join("\n"); $("customN").textContent=state.custom.length;
   var order={tricky:0,learning:1,"new":2,mastered:3}, label={tricky:"Tricky",learning:"Learning","new":"New",mastered:"Mastered"};
@@ -1030,6 +1177,10 @@ function renderParent(){
 /* ---------- wiring ---------- */
 $("startBtn").addEventListener("click",function(){startRound("tiles")});
 $("beeBtn").addEventListener("click",function(){startRound("bee")});
+$("mockBtn").addEventListener("click",function(){startRound("mock")});
+$("beeFix").addEventListener("click",startFix);
+$("beeRestart").addEventListener("click",function(){if(!g||g.done)return;g.typed="";g.restartUsed=true;sfx.back();$("msg").textContent="Starting over. Take your time!";renderBee()});
+$("kidName").addEventListener("change",function(){state.kidName=this.value.trim().slice(0,24);save("kidName",state.kidName);toast(state.kidName?"Name saved":"Name cleared")});
 $("trickyBtn").addEventListener("click",function(){startRound("tiles",true)});
 $("stickersBtn").addEventListener("click",openStickers);
 $("stkHome").addEventListener("click",function(){renderCapys();show("home")});
@@ -1044,7 +1195,7 @@ $("clearBtn").addEventListener("click",undo);
 $("kb").addEventListener("click",function(e){var b=e.target.closest(".key");if(!b)return;b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit");beeKey(b.dataset.k)});
 $("beeCheck").addEventListener("click",beeCheck);
 $("beeNext").addEventListener("click",advance);
-$("homeBtn").addEventListener("click",function(){stopVoice();renderCapys();show("home")});
+$("homeBtn").addEventListener("click",function(){stopVoice();stopTimer();renderCapys();show("home")});
 $("toHomeBtn").addEventListener("click",function(){renderCapys();show("home")});
 $("againBtn").addEventListener("click",function(){startRound(g.mode,g.tricky&&trickyWords().length>0)});
 $("muteBtn").addEventListener("click",function(){state.muted=!state.muted;save("muted",state.muted);updateMute();if(state.muted)stopVoice();else sfx.pop()});
@@ -1080,8 +1231,8 @@ $("resetBtn").addEventListener("click",function(){
 document.addEventListener("keydown",function(e){
   if(!g||!$("game").classList.contains("active"))return;
   if(e.metaKey||e.ctrlKey||e.altKey)return;
-  if(g.mode==="bee"){
-    if(e.key==="Enter"){e.preventDefault();if(!g.done)beeCheck();else if(g.beeResult==="no")advance();return}
+  if(g.mode!=="tiles"||g.fix){
+    if(e.key==="Enter"){e.preventDefault();if(!g.done)beeCheck();else if(g.beeResult==="no"){if(g.mode==="mock"){if(g.strikes<3)advance()}else startFix()}return}
     if(e.key==="Backspace"){e.preventDefault();beeKey("back");return}
     var kk=(e.key||"").toLowerCase(); if(kk.length===1&&kk>="a"&&kk<="z")beeKey(kk);
     return;
