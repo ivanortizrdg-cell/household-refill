@@ -10,9 +10,28 @@ for i, f in enumerate(files):
     entries.append(f'  {json.dumps("/" + os.path.relpath(f, "public"))}: [f{i}, {json.dumps(types[os.path.splitext(f)[1]])}]')
 out.append("const FILES = {\n" + ",\n".join(entries) + "\n};")
 out.append('''export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     let path = decodeURIComponent(url.pathname);
+    if (path.startsWith("/video/") && env.MEDIA) {
+      // Safari plays <video> only with byte-range support, so honour Range requests
+      const key = path.slice(1);
+      const head = await env.MEDIA.head(key);
+      if (!head) return new Response("Not found", { status: 404 });
+      const size = head.size, type = head.httpMetadata?.contentType || "video/mp4";
+      const base = { "content-type": type, "accept-ranges": "bytes", "cache-control": "public, max-age=604800" };
+      const m = /bytes=(\\d*)-(\\d*)/.exec(request.headers.get("range") || "");
+      if (m) {
+        let start = m[1] === "" ? size - Number(m[2]) : Number(m[1]);
+        let end = m[1] !== "" && m[2] !== "" ? Math.min(Number(m[2]), size - 1) : size - 1;
+        if (start < 0) start = 0;
+        if (start > end) return new Response(null, { status: 416, headers: { "content-range": "bytes */" + size } });
+        const part = await env.MEDIA.get(key, { range: { offset: start, length: end - start + 1 } });
+        return new Response(part.body, { status: 206, headers: { ...base, "content-range": `bytes ${start}-${end}/${size}`, "content-length": String(end - start + 1) } });
+      }
+      const obj = await env.MEDIA.get(key);
+      return new Response(obj.body, { headers: { ...base, "content-length": String(size) } });
+    }
     if (path.endsWith("/")) path += "index.html";
     const hit = FILES[path];
     if (!hit) return new Response("Not found", { status: 404 });

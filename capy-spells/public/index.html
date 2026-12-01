@@ -255,6 +255,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 @keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.4)}82%{opacity:.95;transform:scale(1)}}
 .bg.fadein,.accl.fadein{animation:fadein .45s ease both}
 .accl{position:absolute;inset:0;pointer-events:none}
+.scene-inner video.bg{object-fit:cover}
 @keyframes fadein{from{opacity:0}}
 .bubble.pop{animation:bubpop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bubpop{from{transform:scale(.7);opacity:.3}}
@@ -587,9 +588,9 @@ function ambientHTML(){
     '<span class="fly rev bee-fly" style="--s:5.5%;top:11%;--d:17s;--dl:-12s"><span class="bob" style="animation-duration:1.6s">'+BEE_SVG+'</span></span>'+
     '</div>';
 }
-function sceneHTML(bubbleText,pose){
+function sceneHTML(bubbleText,pose,withVideo){
   pose=pose||"plain";
-  return '<div class="scene-inner" data-pose="'+pose+'"><img class="bg" src="img/bely-'+pose+'.jpg" alt="" draggable="false">'+accLayerHTML(pose)+ambientHTML()+
+  return '<div class="scene-inner" data-pose="'+pose+'"><img class="bg" src="img/bely-'+pose+'.jpg" alt="" draggable="false">'+(withVideo?videoHTML(pose):"")+accLayerHTML(pose)+ambientHTML()+
     (bubbleText?'<div class="bubble">'+bubbleText+'</div>':'')+'</div>';
 }
 /* swap Bely's pose (and redraw her outfit for it) with a soft crossfade */
@@ -600,11 +601,19 @@ function setPose(card,pose,force){
   var amb=inner.querySelector(".amb"), olds=[].slice.call(inner.children).filter(function(c){return c.classList.contains("bg")||c.classList.contains("accl")});
   var bg=document.createElement("img");bg.className="bg"+(RM?"":" fadein");bg.alt="";bg.draggable=false;bg.src="img/bely-"+pose+".jpg";
   var tmp=document.createElement("div");tmp.innerHTML=accLayerHTML(pose);var accl=tmp.firstChild;if(!RM)accl.classList.add("fadein");
-  inner.insertBefore(bg,amb);inner.insertBefore(accl,amb);
+  inner.insertBefore(bg,amb);
+  if(card.id==="homeCapy"){var vt=document.createElement("div");vt.innerHTML=videoHTML(pose);if(vt.firstChild)inner.insertBefore(vt.firstChild,amb)}
+  inner.insertBefore(accl,amb);
   if(RM)olds.forEach(function(o){o.remove()});
   else setTimeout(function(){olds.forEach(function(o){o.remove()})},460);
 }
 var POSE_PRELOAD=["plain","sleepy","thinking","cheer","oops"];
+/* optional AI video loop for the home scene (plain pose); empty = off. Falls back to the still picture. */
+var HOME_VIDEO="";
+function videoHTML(pose){
+  if(!HOME_VIDEO||RM||pose!=="plain")return "";
+  return '<video class="bg vid" src="'+HOME_VIDEO+'" poster="img/bely-plain.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" onerror="this.remove()"></video>';
+}
 /* small burst of sparkles inside a scene card, at x%/y% of the card */
 function sparkle(card,x,y,n){
   if(RM||!card.animate)return;
@@ -713,7 +722,7 @@ function capyMood(el,mood,anim){
 var homeLine="Let’s spell together!", woke=false;
 function renderCapys(){
   var sleepy=todayCount()===0&&!woke;
-  $("homeCapy").innerHTML=sceneHTML(sleepy?"Zzz… tap me to wake me up!":homeLine,sleepy?"sleepy":"plain");
+  $("homeCapy").innerHTML=sceneHTML(sleepy?"Zzz… tap me to wake me up!":homeLine,sleepy?"sleepy":"plain",true);
   $("gameCapy").innerHTML=sceneHTML("","thinking");
   $("totalStars").textContent=state.stars;
   var words=activeWords(), mc=masteredCount(), tricky=trickyWords().length;
