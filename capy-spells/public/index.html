@@ -58,14 +58,15 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 
 /* scene (painted art + outfit + bubble) */
 .scene-card{position:relative;width:100%;border-radius:28px;overflow:hidden;background:#cfe6c4;
-  box-shadow:0 10px 26px rgba(120,80,40,.16);aspect-ratio:800/588}
-.scene-inner{position:absolute;left:0;top:0;width:100%;aspect-ratio:800/588;transform-origin:46% 95%}
+  box-shadow:0 10px 26px rgba(120,80,40,.16);aspect-ratio:3/2}
+.scene-inner{position:absolute;left:0;top:0;width:100%;aspect-ratio:3/2;transform-origin:41% 95%}
+.scene-inner .tuft{pointer-events:none}
 .scene-inner .bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene-inner .acc{position:absolute;display:block;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(60,30,10,.18))}
-.bubble{position:absolute;left:65.5%;top:19.5%;width:28%;height:21%;display:grid;place-items:center;text-align:center;
+.bubble{position:absolute;left:61.5%;top:17%;width:30%;height:24%;display:grid;place-items:center;text-align:center;
   font-weight:600;line-height:1.08;color:var(--ink);font-size:clamp(15px,4.6vw,30px);padding:0 2%}
-.scene-card.tight{aspect-ratio:315/588;border-radius:24px}
-.scene-card.tight .scene-inner{width:254%;left:-59.4%;top:0}
+.scene-card.tight{aspect-ratio:575/1024;border-radius:24px}
+.scene-card.tight .scene-inner{width:267.1%;left:-56.3%;top:0}
 .scene-card.tight .bubble{display:none}
 .jump{animation:jump .7s ease-out}
 @keyframes jump{0%{transform:none}30%{transform:translateY(-5%) rotate(-1.5deg)}60%{transform:scale(1.02,.98)}100%{transform:none}}
@@ -230,7 +231,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 
 /* ---------- animation ---------- */
 .amb{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.amb .glow{position:absolute;left:82%;top:9%;width:24%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+.amb .glow{position:absolute;left:85.5%;top:7.5%;width:24%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
   background:radial-gradient(circle,rgba(255,238,160,.6),rgba(255,238,160,0) 65%);animation:glow 4s ease-in-out infinite}
 @keyframes glow{50%{transform:translate(-50%,-50%) scale(1.2);opacity:.65}}
 .amb .cloud{position:absolute;left:-30%;width:var(--w);aspect-ratio:3.2;border-radius:50%;
@@ -252,7 +253,8 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 .amb .glint{position:absolute;width:1.3%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.9);
   opacity:0;animation:twinkle 3.2s ease-in-out infinite;animation-delay:var(--dl)}
 @keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.4)}82%{opacity:.95;transform:scale(1)}}
-.bg.fadein{animation:fadein .45s ease both}
+.bg.fadein,.accl.fadein{animation:fadein .45s ease both}
+.accl{position:absolute;inset:0;pointer-events:none}
 @keyframes fadein{from{opacity:0}}
 .bubble.pop{animation:bubpop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bubpop{from{transform:scale(.7);opacity:.3}}
@@ -499,13 +501,16 @@ var BEE_WORDS=LEVELS[0];
 var ROUND=10, EXTRA=3;
 
 var ACCS = [
-  {id:"orange", need:0,  name:"Orange",       x:39.4, y:17.0, w:12.3},
-  {id:"bow",    need:8,  name:"Bow",          x:36.2, y:22.6, w:17.6},
-  {id:"hat",    need:20, name:"Sun hat",      x:29.2, y:12.6, w:31.4},
-  {id:"flowers",need:35, name:"Flower crown", x:30.4, y:24.4, w:29.0},
-  {id:"bee",    need:55, name:"Bee antennae", x:32.6, y:13.0, w:25.4},
-  {id:"crown",  need:80, name:"Crown",        x:36.0, y:16.6, w:18.6}
+  {id:"orange", need:0,  name:"Orange",       py:0.20, pw:0.58},
+  {id:"bow",    need:8,  name:"Bow",          py:0.30, pw:0.82},
+  {id:"hat",    need:20, name:"Sun hat",      py:0.40, pw:1.40, tufts:true},
+  {id:"flowers",need:35, name:"Flower crown", py:0.52, pw:1.30},
+  {id:"bee",    need:55, name:"Bee antennae", py:0.28, pw:1.22},
+  {id:"crown",  need:80, name:"Crown",        py:0.20, pw:0.78}
 ];
+var POSES={plain:{l:[527,120],r:[715,80]}, sleepy:{l:[495,160],r:[680,125]}, thinking:{l:[520,125],r:[720,70]},
+  cheer:{l:[517,130],r:[705,70]}, oops:{l:[525,130],r:[710,80]}};
+var ART_W=1536, ART_H=1024;
 function accById(id){for(var i=0;i<ACCS.length;i++)if(ACCS[i].id===id)return ACCS[i];return ACCS[0]}
 
 var CHEERS = ["Yay! You did it!","Super speller!","Fantastic!","Wow, great job!","You're a star!","Perfect!","Hooray!"];
@@ -558,19 +563,48 @@ var BUTTERFLY='<svg viewBox="0 0 40 32" aria-hidden="true"><path class="wl" d="M
 var BEE_SVG='<svg viewBox="0 0 40 30" aria-hidden="true"><ellipse class="wl" cx="17" cy="8" rx="7" ry="6" fill="#fff" fill-opacity=".85" stroke="#9fc3d6" stroke-width="1.2"/>'+
   '<ellipse cx="19" cy="18" rx="12" ry="8.5" fill="#ffcf3f" stroke="#6b4226" stroke-width="1.6"/><path d="M15 10.5v15M21 10v16" stroke="#4a2f1c" stroke-width="3.2"/>'+
   '<circle cx="28" cy="16" r="1.8" fill="#4a2f1c"/><path d="M7 18l-4 1" stroke="#4a2f1c" stroke-width="2" stroke-linecap="round"/></svg>';
+function poseGeo(pose){
+  var P=POSES[pose]||POSES.plain, lx=P.l[0],ly=P.l[1],rx=P.r[0],ry=P.r[1];
+  var D=Math.hypot(rx-lx,ry-ly), ang=Math.atan2(ry-ly,rx-lx);
+  return {D:D,ang:ang,mx:(lx+rx)/2,my:(ly+ry)/2,nx:-Math.sin(ang),ny:Math.cos(ang),P:P};
+}
+function accLayerHTML(pose){
+  var a=accById(state.acc), q=poseGeo(pose);
+  var cx=q.mx+q.nx*a.py*q.D, cy=q.my+q.ny*a.py*q.D;
+  var h='<div class="accl"><img class="acc" src="img/acc-'+a.id+'.png" alt="" draggable="false" style="left:'+(cx/ART_W*100).toFixed(2)+'%;top:'+
+    (cy/ART_H*100).toFixed(2)+'%;width:'+(a.pw*q.D/ART_W*100).toFixed(2)+'%;transform:translate(-50%,-50%) rotate('+(q.ang*180/Math.PI).toFixed(1)+'deg)">';
+  if(a.tufts)[q.P.l,q.P.r].forEach(function(t){
+    h+='<img class="bg tuft" src="img/bely-'+pose+'.jpg" alt="" style="clip-path:ellipse(2.9% 4.3% at '+(t[0]/ART_W*100).toFixed(2)+'% '+(t[1]/ART_H*100).toFixed(2)+'%)">';
+  });
+  return h+'</div>';
+}
+function headPoint(pose){var q=poseGeo(pose);return [(q.mx+q.nx*.3*q.D)/ART_W*100,(q.my+q.ny*.3*q.D)/ART_H*100]}
 function ambientHTML(){
   return '<div class="amb" aria-hidden="true"><i class="glow"></i>'+
     '<i class="cloud" style="--w:20%;top:4%;--d:80s;--dl:-25s"></i><i class="cloud" style="--w:14%;top:15%;--d:110s;--dl:-70s"></i>'+
-    '<i class="glint" style="left:66%;top:69%;--dl:0s"></i><i class="glint" style="left:80%;top:73%;--dl:-1.1s"></i><i class="glint" style="left:91%;top:68%;--dl:-2.2s"></i>'+
+    '<i class="glint" style="left:65%;top:70%;--dl:0s"></i><i class="glint" style="left:78%;top:75%;--dl:-1.1s"></i><i class="glint" style="left:90%;top:69%;--dl:-2.2s"></i>'+
     '<span class="fly" style="--s:7.5%;top:55%;--d:24s;--dl:-6s"><span class="bob">'+BUTTERFLY+'</span></span>'+
-    '<span class="fly rev bee-fly" style="--s:5.5%;top:30%;--d:17s;--dl:-12s"><span class="bob" style="animation-duration:1.6s">'+BEE_SVG+'</span></span>'+
+    '<span class="fly rev bee-fly" style="--s:5.5%;top:11%;--d:17s;--dl:-12s"><span class="bob" style="animation-duration:1.6s">'+BEE_SVG+'</span></span>'+
     '</div>';
 }
-function sceneHTML(bubbleText){
-  var a=accById(state.acc);
-  return '<div class="scene-inner"><img class="bg" src="img/scene-'+a.id+'.jpg" alt="" draggable="false">'+ambientHTML()+
+function sceneHTML(bubbleText,pose){
+  pose=pose||"plain";
+  return '<div class="scene-inner" data-pose="'+pose+'"><img class="bg" src="img/bely-'+pose+'.jpg" alt="" draggable="false">'+accLayerHTML(pose)+ambientHTML()+
     (bubbleText?'<div class="bubble">'+bubbleText+'</div>':'')+'</div>';
 }
+/* swap Bely's pose (and redraw her outfit for it) with a soft crossfade */
+function setPose(card,pose,force){
+  var inner=card&&card.querySelector(".scene-inner"); if(!inner)return;
+  if(inner.dataset.pose===pose&&!force)return;
+  inner.dataset.pose=pose;
+  var amb=inner.querySelector(".amb"), olds=[].slice.call(inner.children).filter(function(c){return c.classList.contains("bg")||c.classList.contains("accl")});
+  var bg=document.createElement("img");bg.className="bg"+(RM?"":" fadein");bg.alt="";bg.draggable=false;bg.src="img/bely-"+pose+".jpg";
+  var tmp=document.createElement("div");tmp.innerHTML=accLayerHTML(pose);var accl=tmp.firstChild;if(!RM)accl.classList.add("fadein");
+  inner.insertBefore(bg,amb);inner.insertBefore(accl,amb);
+  if(RM)olds.forEach(function(o){o.remove()});
+  else setTimeout(function(){olds.forEach(function(o){o.remove()})},460);
+}
+var POSE_PRELOAD=["plain","sleepy","thinking","cheer","oops"];
 /* small burst of sparkles inside a scene card, at x%/y% of the card */
 function sparkle(card,x,y,n){
   if(RM||!card.animate)return;
@@ -676,10 +710,11 @@ function capyMood(el,mood,anim){
   var inner=el.querySelector(".scene-inner"); if(!inner||!anim)return;
   inner.classList.remove("jump","wobble");void inner.offsetWidth;inner.classList.add(anim);
 }
-var homeLine="Let’s spell together!";
+var homeLine="Let’s spell together!", woke=false;
 function renderCapys(){
-  $("homeCapy").innerHTML=sceneHTML(homeLine);
-  $("gameCapy").innerHTML=sceneHTML("");
+  var sleepy=todayCount()===0&&!woke;
+  $("homeCapy").innerHTML=sceneHTML(sleepy?"Zzz… tap me to wake me up!":homeLine,sleepy?"sleepy":"plain");
+  $("gameCapy").innerHTML=sceneHTML("","thinking");
   $("totalStars").textContent=state.stars;
   var words=activeWords(), mc=masteredCount(), tricky=trickyWords().length;
   $("listName").textContent=state.list==="custom"&&state.custom.length?"My words":"3rd grade list";
@@ -712,11 +747,12 @@ function renderAccs(){
       state.acc=a.id;save("acc",a.id);sfx.yay();homeLine="I love my "+a.name.toLowerCase()+"!";
       renderAccs();
       var card=$("homeCapy"), inner=card.querySelector(".scene-inner");
+      woke=true;
       if(inner&&!RM){
-        var im=document.createElement("img");im.className="bg fadein";im.alt="";im.src="img/scene-"+a.id+".jpg";
-        inner.insertBefore(im,inner.querySelector(".amb"));
+        var pose=inner.dataset.pose==="sleepy"?"plain":inner.dataset.pose;
+        setPose(card,pose,true);
         var bub=inner.querySelector(".bubble"); if(bub){bub.textContent=homeLine;bub.classList.remove("pop");void bub.offsetWidth;bub.classList.add("pop")}
-        sparkle(card,46,12,12);
+        var hp=headPoint(pose); sparkle(card,hp[0],hp[1],12);
         setTimeout(renderCapys,500);
       } else renderCapys();
     });
@@ -749,7 +785,7 @@ function startRound(mode,onlyTricky){
 function nextWord(){
   var w=g.words[g.i]; g.word=w[0]; g.emoji=w[1]; g.sentence=w[2];
   g.mistakes=0; g.hinted=false; g.done=false; g.typed=""; g.beeResult="";
-  $("pic").textContent=g.emoji;
+  $("pic").textContent=g.emoji; clearTimeout(g.poseT); setPose($("gameCapy"),"thinking");
   var status=wordStatus(g.word);
   $("msg").textContent=status==="tricky"?"Tricky word. You've got this!":status==="mastered"?"Review word. You know this one!":
     g.mode==="bee"?"Listen, then type the word":"Listen and spell the word";
@@ -836,7 +872,8 @@ function check(){
   g.slots.forEach(function(s,i){var ok=g.tiles[s.tile].ch===g.word[i]; if(ok)s.locked=true; else {s.wrong=true;allRight=false}});
   if(allRight){win();return}
   g.mistakes++; sfx.oops(); renderBoard();
-  capyMood($("gameCapy"),"worried","wobble");
+  capyMood($("gameCapy"),"worried","wobble"); setPose($("gameCapy"),"oops");
+  clearTimeout(g.poseT); g.poseT=setTimeout(function(){if(!g.done)setPose($("gameCapy"),"thinking")},1500);
   $("msg").textContent=g.mistakes>=2?"Try a 🍊 hint!":pick(NUDGES);
   setTimeout(function(){
     if(g.done)return;
@@ -862,7 +899,7 @@ function win(){
   if(perfect)g.perfect++;
   recordWord(perfect);
   g.roundStars+=earned; $("roundStars").textContent=g.roundStars;
-  renderBoard(); sfx.yay(); confetti(18); flyStars(earned,$("pic"),$("roundStars").parentNode);
+  renderBoard(); sfx.yay(); confetti(18); flyStars(earned,$("pic"),$("roundStars").parentNode); clearTimeout(g.poseT); setPose($("gameCapy"),"cheer");
   capyMood($("gameCapy"),"happy","jump");
   $("msg").textContent=pick(CHEERS)+" "+(earned===2?"⭐⭐":"⭐");
   setTimeout(function(){voiceSeq([g.word],g.word)},300);
@@ -901,14 +938,14 @@ function beeCheck(){
   if(g.typed===g.word){
     g.beeResult="ok"; g.perfect++; recordWord(true);
     g.roundStars+=3; $("roundStars").textContent=g.roundStars;
-    sfx.yay(); confetti(22); capyMood($("gameCapy"),"happy","jump"); flyStars(3,$("typed"),$("roundStars").parentNode);
+    sfx.yay(); confetti(22); capyMood($("gameCapy"),"happy","jump"); flyStars(3,$("typed"),$("roundStars").parentNode); setPose($("gameCapy"),"cheer");
     $("msg").textContent=pick(CHEERS)+" ⭐⭐⭐";
     renderBee();
     setTimeout(function(){voiceSeq([g.word],g.word)},300);
     setTimeout(advance,2300);
   } else {
     g.beeResult="no"; recordWord(false);
-    sfx.oops(); capyMood($("gameCapy"),"worried","wobble");
+    sfx.oops(); capyMood($("gameCapy"),"worried","wobble"); setPose($("gameCapy"),"oops");
     $("msg").textContent="Not quite. Let's learn this one!";
     var ans=$("answer"); ans.hidden=false;
     ans.innerHTML='It’s spelled<span class="word">'+g.word.split("").map(function(ch,i){
@@ -943,7 +980,7 @@ function endRound(){
   }
   if(g.missed.length)extra+='<div class="line">Words to practice again<div class="chips">'+g.missed.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join("")+'</div></div>';
   $("endExtra").innerHTML=extra;
-  $("springCapy").innerHTML=sceneHTML($("endTitle").textContent);
+  $("springCapy").innerHTML=sceneHTML($("endTitle").textContent,"cheer");
   show("end"); sfx.win(); confetti(g.newSticker?60:40);
   renderCapys();
 }
@@ -1000,7 +1037,11 @@ $("homeBtn").addEventListener("click",function(){stopVoice();renderCapys();show(
 $("toHomeBtn").addEventListener("click",function(){renderCapys();show("home")});
 $("againBtn").addEventListener("click",function(){startRound(g.mode,g.tricky&&trickyWords().length>0)});
 $("muteBtn").addEventListener("click",function(){state.muted=!state.muted;save("muted",state.muted);updateMute();if(state.muted)stopVoice();else sfx.pop()});
-$("homeCapy").addEventListener("click",function(){audio();capyMood($("homeCapy"),"happy","jump");sfx.yay();
+$("homeCapy").addEventListener("click",function(){audio();
+  var hc=$("homeCapy"), wasSleepy=hc.querySelector(".scene-inner").dataset.pose==="sleepy";
+  if(wasSleepy){woke=true;setPose(hc,"plain");homeLine="I’m awake! Let’s spell!";var bb=hc.querySelector(".bubble");if(bb){bb.textContent=homeLine;bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop")}
+    sfx.yay();var hp=headPoint("plain");sparkle(hc,hp[0],hp[1],10);return}
+  capyMood(hc,"happy","jump");sfx.yay();
   var lines=["Let’s spell together!","I love oranges!","Tap start to play!","You’re doing great!"];homeLine=pick(lines);var b=$("homeCapy").querySelector(".bubble");if(b){b.textContent=homeLine;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
   sparkle($("homeCapy"),46,30,6)});
 $("gate").addEventListener("submit",function(e){e.preventDefault();
@@ -1045,7 +1086,7 @@ buildKb(); updateMute(); renderCapys();
   t.innerHTML=txt.split("").map(function(c,i){return '<span class="ch" aria-hidden="true" style="--i:'+i+'">'+(c===" "?" ":esc(c))+'</span>'}).join("");
   t.addEventListener("click",function(){t.querySelectorAll(".ch").forEach(function(c){c.style.animation="none";void c.offsetWidth;c.style.animation=""});sfx.pop()});
 })();
-ACCS.forEach(function(a){var i=new Image();i.src="img/scene-"+a.id+".jpg"});
+POSE_PRELOAD.forEach(function(n){var i=new Image();i.src="img/bely-"+n+".jpg"});
 })();
 </script>
 </body>

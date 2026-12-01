@@ -108,14 +108,13 @@ import f105 from "./public/img/acc-crown.png";
 import f106 from "./public/img/acc-flowers.png";
 import f107 from "./public/img/acc-hat.png";
 import f108 from "./public/img/acc-orange.png";
-import f109 from "./public/img/scene-bee.jpg";
-import f110 from "./public/img/scene-bow.jpg";
-import f111 from "./public/img/scene-crown.jpg";
-import f112 from "./public/img/scene-flowers.jpg";
-import f113 from "./public/img/scene-hat.jpg";
-import f114 from "./public/img/scene-orange.jpg";
-import f115 from "./public/index.html";
-import f116 from "./public/manifest.webmanifest";
+import f109 from "./public/img/bely-cheer.jpg";
+import f110 from "./public/img/bely-oops.jpg";
+import f111 from "./public/img/bely-plain.jpg";
+import f112 from "./public/img/bely-sleepy.jpg";
+import f113 from "./public/img/bely-thinking.jpg";
+import f114 from "./public/index.html";
+import f115 from "./public/manifest.webmanifest";
 const FILES = {
   "/audio/afraid-s.mp3": [f0, "audio/mpeg"],
   "/audio/afraid.mp3": [f1, "audio/mpeg"],
@@ -226,14 +225,13 @@ const FILES = {
   "/img/acc-flowers.png": [f106, "image/png"],
   "/img/acc-hat.png": [f107, "image/png"],
   "/img/acc-orange.png": [f108, "image/png"],
-  "/img/scene-bee.jpg": [f109, "image/jpeg"],
-  "/img/scene-bow.jpg": [f110, "image/jpeg"],
-  "/img/scene-crown.jpg": [f111, "image/jpeg"],
-  "/img/scene-flowers.jpg": [f112, "image/jpeg"],
-  "/img/scene-hat.jpg": [f113, "image/jpeg"],
-  "/img/scene-orange.jpg": [f114, "image/jpeg"],
-  "/index.html": [f115, "text/html; charset=utf-8"],
-  "/manifest.webmanifest": [f116, "application/manifest+json"]
+  "/img/bely-cheer.jpg": [f109, "image/jpeg"],
+  "/img/bely-oops.jpg": [f110, "image/jpeg"],
+  "/img/bely-plain.jpg": [f111, "image/jpeg"],
+  "/img/bely-sleepy.jpg": [f112, "image/jpeg"],
+  "/img/bely-thinking.jpg": [f113, "image/jpeg"],
+  "/index.html": [f114, "text/html; charset=utf-8"],
+  "/manifest.webmanifest": [f115, "application/manifest+json"]
 };
 export default {
   async fetch(request) {
