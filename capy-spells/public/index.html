@@ -256,6 +256,8 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 .bg.fadein,.accl.fadein{animation:fadein .45s ease both}
 .accl{position:absolute;inset:0;pointer-events:none}
 .scene-inner video.bg{object-fit:cover}
+/* Bely naps without her outfit while the video plays; it comes back when she wakes up */
+.scene-inner:has(video.vid) .accl{display:none}
 @keyframes fadein{from{opacity:0}}
 .bubble.pop{animation:bubpop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bubpop{from{transform:scale(.7);opacity:.3}}
@@ -609,7 +611,7 @@ function setPose(card,pose,force){
 }
 var POSE_PRELOAD=["plain","sleepy","thinking","cheer","oops"];
 /* optional AI video loop for the sleepy home scene; empty = off. Falls back to the still picture. */
-var HOME_VIDEO="";
+var HOME_VIDEO="video/bely-sleepy.mp4";
 function videoHTML(pose){
   if(!HOME_VIDEO||RM||pose!=="sleepy")return "";
   return '<video class="bg vid" src="'+HOME_VIDEO+'" poster="img/bely-sleepy.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" onerror="this.remove()"></video>';
