@@ -397,6 +397,15 @@ body.has-tabs .app{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .stk-info b{font-size:19px}
 .chip.ok{background:#dde4c6;color:#3f6b2a}
 .acc-hint{margin:12px 0 0;text-align:center;color:#5a3a24;font-size:15px}
+.dress-h{margin:6px 0 10px;font-size:20px;color:#4a2a14}
+.dress-h:not(:first-child){margin-top:20px}
+.acc-btn.cloth{padding:6px 6px 8px;overflow:hidden}
+.acc-btn.cloth img{max-width:100%;max-height:none;width:100%;aspect-ratio:240/204;object-fit:cover;border-radius:12px}
+.acc-btn.cloth.sel img{max-height:none}
+.acc-btn .cname{font-size:13px;font-weight:600;color:#4a2a14;line-height:1.1}
+.acc-btn.cloth.locked img{filter:grayscale(.4);opacity:.7}
+.cloths .acc-btn{aspect-ratio:auto}
+.scene-inner.cl .bubble{left:63.5%;top:16.5%;width:28%;height:23%;font-size:clamp(12px,3.5vw,24px)}
 /* end extras */
 .end-extra{margin-top:12px;display:grid;gap:10px}
 .end-extra .line{background:#f7f2df;border-radius:16px;padding:10px 14px;font-size:19px;font-weight:500}
@@ -590,8 +599,11 @@ body.has-tabs .app{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
     <div class="scene-card" id="dressCapy" aria-hidden="true"></div>
     <div class="dress">
       
+      <h3 class="dress-h">Hats</h3>
       <div class="accs" id="accs"></div>
-      <p class="acc-hint">Tap an outfit to put it on. Tap it again to take it off.</p>
+      <h3 class="dress-h">Clothes</h3>
+      <div class="accs cloths" id="cloths"></div>
+      <p class="acc-hint">Bely can wear a hat and clothes together. Tap one to put it on, tap it again to take it off.</p>
     </div>
   </section>
 
@@ -763,6 +775,10 @@ var ACCS = [
 var POSES={plain:{l:[527,120],r:[715,80]}, sleepy:{l:[495,160],r:[680,125]}, thinking:{l:[520,125],r:[720,70]},
   cheer:{l:[517,130],r:[705,70]}, oops:{l:[525,130],r:[710,80]}};
 var ART_W=1536, ART_H=1024;
+/* clothes: full paintings of Bely wearing each outfit (served from R2 under /clothes/) */
+var CLOTHES=[{id:"raincoat",name:"Raincoat",need:5},{id:"beeshirt",name:"Bee shirt",need:12},{id:"overalls",name:"Overalls",need:25},{id:"painter",name:"Painter apron",need:30},{id:"pajamas",name:"Pajamas",need:45},{id:"explorer",name:"Explorer vest",need:60},{id:"picnic",name:"Picnic dress",need:70},{id:"sweater",name:"Cozy sweater",need:90},{id:"wizard",name:"Star cape",need:100},{id:"cape",name:"Royal cape",need:120}];
+POSES.c_wizard={s:1.4,l:[656, 69],r:[880, 56]};POSES.c_painter={s:1.4,l:[656, 67],r:[879, 56]};POSES.c_raincoat={s:1.4,l:[681, 62],r:[862, 51]};POSES.c_beeshirt={s:1.4,l:[682, 61],r:[863, 48]};POSES.c_overalls={s:1.4,l:[676, 75],r:[866, 62]};POSES.c_pajamas={s:1.4,l:[678, 75],r:[868, 63]};POSES.c_cape={s:1.4,l:[686, 40],r:[858, 36]};POSES.c_explorer={s:1.4,l:[681, 41],r:[854, 35]};POSES.c_picnic={s:1.4,l:[687, 75],r:[858, 69]};POSES.c_sweater={s:1.4,l:[682, 77],r:[851, 71]};
+function clothById(id){for(var i=0;i<CLOTHES.length;i++)if(CLOTHES[i].id===id)return CLOTHES[i];return null}
 function accById(id){for(var i=0;i<ACCS.length;i++)if(ACCS[i].id===id)return ACCS[i];return ACCS[0]}
 
 var CHEERS = ["Yay! You did it!","Super speller!","Fantastic!","Wow, great job!","You're a star!","Perfect!","Hooray!"];
@@ -774,6 +790,7 @@ function save(k,v){try{localStorage.setItem("capy:"+k,JSON.stringify(v))}catch(e
 var state = {stars:load("stars",0), acc:load("acc","orange"), muted:load("muted",false),
   stats:load("stats",null), days:load("days",[]), stickers:load("stickers",[]), today:load("today",{d:"",n:0}),
   goal:load("goal",10), beeDate:load("beeDate",""), list:load("list","bee"), custom:load("custom",[]), kidName:load("kidName",""), pics:load("pics",false)};
+state.cloth=load("cloth","none"); if(state.cloth!=="none"&&!clothById(state.cloth))state.cloth="none";
 if(state.acc!=="none"&&!ACCS.some(function(a){return a.id===state.acc}))state.acc="orange";
 if(!state.stats){ // carry over progress from the first version (one perfect = mastered)
   state.stats={}; var oldM=load("mastered",{});
@@ -831,9 +848,11 @@ var BUTTERFLY='<svg viewBox="0 0 40 32" aria-hidden="true"><path class="wl" d="M
 var BEE_SVG='<svg viewBox="0 0 40 30" aria-hidden="true"><ellipse class="wl" cx="17" cy="8" rx="7" ry="6" fill="#fff" fill-opacity=".85" stroke="#9fc3d6" stroke-width="1.2"/>'+
   '<ellipse cx="19" cy="18" rx="12" ry="8.5" fill="#ffcf3f" stroke="#6b4226" stroke-width="1.6"/><path d="M15 10.5v15M21 10v16" stroke="#4a2f1c" stroke-width="3.2"/>'+
   '<circle cx="28" cy="16" r="1.8" fill="#4a2f1c"/><path d="M7 18l-4 1" stroke="#4a2f1c" stroke-width="2" stroke-linecap="round"/></svg>';
+function realPose(pose){return pose==="plain"&&state.cloth!=="none"?"c_"+state.cloth:pose}
+function poseSrc(k){return k.indexOf("c_")===0?"clothes/c-"+k.slice(2)+".jpg":"img/bely-"+k+".jpg"}
 function poseGeo(pose){
   var P=POSES[pose]||POSES.plain, lx=P.l[0],ly=P.l[1],rx=P.r[0],ry=P.r[1];
-  var D=Math.hypot(rx-lx,ry-ly), ang=Math.atan2(ry-ly,rx-lx);
+  var D=Math.hypot(rx-lx,ry-ly)*(P.s||1), ang=Math.atan2(ry-ly,rx-lx);
   return {D:D,ang:ang,mx:(lx+rx)/2,my:(ly+ry)/2,nx:-Math.sin(ang),ny:Math.cos(ang),P:P};
 }
 function accLayerHTML(pose){
@@ -843,11 +862,11 @@ function accLayerHTML(pose){
   var h='<div class="accl"><img class="acc" src="img/acc-'+a.id+'.png" alt="" draggable="false" style="left:'+(cx/ART_W*100).toFixed(2)+'%;top:'+
     (cy/ART_H*100).toFixed(2)+'%;width:'+(a.pw*q.D/ART_W*100).toFixed(2)+'%;transform:translate(-50%,-50%) rotate('+(q.ang*180/Math.PI).toFixed(1)+'deg)">';
   if(a.tufts)[q.P.l,q.P.r].forEach(function(t){
-    h+='<img class="bg tuft" src="img/bely-'+pose+'.jpg" alt="" style="clip-path:ellipse(2.9% 4.3% at '+(t[0]/ART_W*100).toFixed(2)+'% '+(t[1]/ART_H*100).toFixed(2)+'%)">';
+    h+='<img class="bg tuft" src="'+poseSrc(pose)+'" alt="" style="clip-path:ellipse(2.9% 4.3% at '+(t[0]/ART_W*100).toFixed(2)+'% '+(t[1]/ART_H*100).toFixed(2)+'%)">';
   });
   return h+'</div>';
 }
-function headPoint(pose){var q=poseGeo(pose);return [(q.mx+q.nx*.3*q.D)/ART_W*100,(q.my+q.ny*.3*q.D)/ART_H*100]}
+function headPoint(pose){var q=poseGeo(realPose(pose));return [(q.mx+q.nx*.3*q.D)/ART_W*100,(q.my+q.ny*.3*q.D)/ART_H*100]}
 function ambientHTML(){
   return '<div class="amb" aria-hidden="true"><i class="glow"></i>'+
     '<i class="cloud" style="--w:20%;top:4%;--d:80s;--dl:-25s"></i><i class="cloud" style="--w:14%;top:15%;--d:110s;--dl:-70s"></i>'+
@@ -858,17 +877,19 @@ function ambientHTML(){
 }
 function sceneHTML(bubbleText,pose,withVideo){
   pose=pose||"plain";
-  return '<div class="scene-inner" data-pose="'+pose+'"><img class="bg" src="img/bely-'+pose+'.jpg" alt="" draggable="false">'+(withVideo?videoHTML(pose):"")+accLayerHTML(pose)+ambientHTML()+
+  var k=realPose(pose);
+  return '<div class="scene-inner'+(k.indexOf("c_")===0?" cl":"")+'" data-pose="'+pose+'" data-k="'+k+'"><img class="bg" src="'+poseSrc(k)+'" alt="" draggable="false">'+(withVideo?videoHTML(pose):"")+accLayerHTML(k)+ambientHTML()+
     (bubbleText?'<div class="bubble">'+bubbleText+'</div>':'')+'</div>';
 }
 /* swap Bely's pose (and redraw her outfit for it) with a soft crossfade */
 function setPose(card,pose,force){
   var inner=card&&card.querySelector(".scene-inner"); if(!inner)return;
-  if(inner.dataset.pose===pose&&!force)return;
-  inner.dataset.pose=pose;
+  var k=realPose(pose);
+  if(inner.dataset.pose===pose&&inner.dataset.k===k&&!force)return;
+  inner.dataset.pose=pose; inner.dataset.k=k; inner.classList.toggle("cl",k.indexOf("c_")===0);
   var amb=inner.querySelector(".amb"), olds=[].slice.call(inner.children).filter(function(c){return c.classList.contains("bg")||c.classList.contains("accl")});
-  var bg=document.createElement("img");bg.className="bg"+(RM?"":" fadein");bg.alt="";bg.draggable=false;bg.src="img/bely-"+pose+".jpg";
-  var tmp=document.createElement("div");tmp.innerHTML=accLayerHTML(pose);var accl=tmp.firstChild;if(!RM)accl.classList.add("fadein");
+  var bg=document.createElement("img");bg.className="bg"+(RM?"":" fadein");bg.alt="";bg.draggable=false;bg.src=poseSrc(k);
+  var tmp=document.createElement("div");tmp.innerHTML=accLayerHTML(k);var accl=tmp.firstChild;if(!RM)accl.classList.add("fadein");
   inner.insertBefore(bg,amb);
   if(card.id==="homeCapy"){var vt=document.createElement("div");vt.innerHTML=videoHTML(pose);if(vt.firstChild)inner.insertBefore(vt.firstChild,amb)}
   inner.insertBefore(accl,amb);
@@ -1041,7 +1062,7 @@ function renderCapys(){
   var sk=streak(), gotToday=state.stickers.some(function(x){return x.d===dayStr()});
   $("streakTxt").textContent=gotToday?("🔥 "+sk+"-day streak · sticker earned!"):sk?("🔥 "+sk+"-day streak"):"Practice today to start a streak!";
   var mb=load("mockBest",0); $("mockSub").textContent=mb?("Beat your best: "+mb+(mb===1?" word":" words")+" with 3 hearts"):"See how far you can get with 3 hearts";
-  renderCountdown(); renderAccs(); renderPath();
+  renderCountdown(); renderAccs(); renderCloths(); renderPath();
 }
 function renderCountdown(){
   var el=$("countdown"); if(!state.beeDate){el.hidden=true;return}
@@ -1072,6 +1093,27 @@ function renderAccs(){
         var hp=headPoint(pose); sparkle(card,hp[0],hp[1],off?5:12); toast(off?"Outfit off":"Bely loves her "+a.name.toLowerCase()+"!");
         setTimeout(renderCapys,500);
       } else renderCapys();
+    });
+    box.appendChild(b);
+  });
+}
+function renderCloths(){
+  var box=$("cloths");if(!box)return;box.innerHTML="";
+  CLOTHES.forEach(function(c){
+    var b=document.createElement("button"),locked=state.stars<c.need,sel=c.id===state.cloth;
+    b.className="acc-btn cloth"+(sel?" sel":"")+(locked?" locked":"");
+    b.innerHTML='<img src="clothes/t-'+c.id+'.jpg" alt="" draggable="false" loading="lazy">'+(sel?'<span class="check">'+CHECK_SVG+'</span>':'')+
+      (locked?LOCK_SVG+'<span class="need">'+STAR_SVG+c.need+'</span>':'<span class="cname">'+c.name+'</span>');
+    b.setAttribute("aria-label",locked?(c.name+", locked, needs "+c.need+" stars"):(c.name+(sel?", wearing, tap to take off":"")));
+    b.addEventListener("click",function(){
+      if(locked){toast("Earn "+c.need+" stars to unlock!");sfx.back();return}
+      var off=c.id===state.cloth; state.cloth=off?"none":c.id; save("cloth",state.cloth);
+      if(off)sfx.pop();else sfx.yay(); woke=true;
+      renderCloths(); var card=$("dressCapy");
+      setPose(card,"plain",true);
+      var hp=headPoint("plain"); sparkle(card,hp[0],hp[1]+20,off?5:12);
+      toast(off?"Clothes off":"Bely loves her "+c.name.toLowerCase()+"!");
+      setTimeout(renderCapys,500);
     });
     box.appendChild(b);
   });
@@ -1426,8 +1468,10 @@ function endRound(){
       " "+masteredCount()+"/"+words.length+" words mastered"+(g.newMastered?" (+"+g.newMastered+" new!)":"")+".";
   }
   var newly=ACCS.filter(function(a){return a.need>before&&a.need<=state.stars});
+  var newC=CLOTHES.filter(function(c){return c.need>before&&c.need<=state.stars});
   var un=$("unlock");
-  if(newly.length){un.hidden=false;un.innerHTML='<img src="img/acc-'+newly[newly.length-1].id+'.png" alt="">New for Bely: '+newly.map(function(a){return a.name}).join(", ")+"!"}
+  if(newC.length&&!newly.length){un.hidden=false;un.innerHTML='<img src="clothes/t-'+newC[newC.length-1].id+'.jpg" alt="" style="border-radius:10px">New clothes for Bely: '+newC.map(function(c){return c.name}).join(", ")+"!"}
+  else if(newly.length){un.hidden=false;un.innerHTML='<img src="img/acc-'+newly[newly.length-1].id+'.png" alt="">New for Bely: '+newly.map(function(a){return a.name}).join(", ")+"!"}
   else{var nx=ACCS.find(function(a){return a.need>state.stars});
     if(nx){un.hidden=false;un.innerHTML='<img src="img/acc-'+nx.id+'.png" alt="">'+(nx.need-state.stars)+(nx.need-state.stars===1?" more star":" more stars")+" to unlock the "+nx.name.toLowerCase()}else un.hidden=true}
   var sk=streak(), extra="";

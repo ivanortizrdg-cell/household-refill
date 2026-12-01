@@ -13,7 +13,7 @@ out.append('''export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     let path = decodeURIComponent(url.pathname);
-    if ((path.startsWith("/video/") || path.startsWith("/words/")) && env.MEDIA) {
+    if ((path.startsWith("/video/") || path.startsWith("/words/") || path.startsWith("/clothes/")) && env.MEDIA) {
       // Safari plays <video> only with byte-range support, so honour Range requests
       const key = path.slice(1);
       const head = await env.MEDIA.head(key);
