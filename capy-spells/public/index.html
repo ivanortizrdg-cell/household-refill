@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Capy Spells">
+<meta name="apple-mobile-web-app-title" content="Giraffe Spells">
 <meta name="format-detection" content="telephone=no">
-<title>Capy Spells</title>
+<title>Giraffe Spells</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -58,14 +58,14 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 
 /* scene (painted art + outfit + bubble) */
 .scene-card{position:relative;width:100%;border-radius:28px;overflow:hidden;background:#cfe6c4;
-  box-shadow:0 10px 26px rgba(120,80,40,.16),0 0 0 3px rgba(255,255,255,.7) inset;aspect-ratio:1240/911}
-.scene-inner{position:absolute;left:0;top:0;width:100%;aspect-ratio:1240/911;transform-origin:45% 80%}
+  box-shadow:0 10px 26px rgba(120,80,40,.16);aspect-ratio:800/588}
+.scene-inner{position:absolute;left:0;top:0;width:100%;aspect-ratio:800/588;transform-origin:46% 95%}
 .scene-inner .bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene-inner .acc{position:absolute;display:block;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(60,30,10,.18))}
-.bubble{position:absolute;left:64.5%;top:19.5%;width:30%;height:24%;display:grid;place-items:center;text-align:center;
+.bubble{position:absolute;left:65.5%;top:19.5%;width:28%;height:21%;display:grid;place-items:center;text-align:center;
   font-weight:600;line-height:1.08;color:var(--ink);font-size:clamp(15px,4.6vw,30px);padding:0 2%}
-.scene-card.tight{aspect-ratio:575/755;border-radius:24px}
-.scene-card.tight .scene-inner{width:215.7%;left:-37.4%;top:-15.9%}
+.scene-card.tight{aspect-ratio:315/588;border-radius:24px}
+.scene-card.tight .scene-inner{width:254%;left:-59.4%;top:0}
 .scene-card.tight .bubble{display:none}
 .jump{animation:jump .7s ease-out}
 @keyframes jump{0%{transform:none}30%{transform:translateY(-5%) rotate(-1.5deg)}60%{transform:scale(1.02,.98)}100%{transform:none}}
@@ -110,7 +110,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 .progress{flex:1;height:16px;background:#ece2cc;border-radius:999px;overflow:hidden;max-width:360px}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc04d,var(--orange2));border-radius:999px;transition:width .4s}
 .stage{display:flex;align-items:stretch;justify-content:center;gap:12px;width:100%;margin-top:12px}
-.game-capy{width:min(34vw,200px);flex:none}
+.game-capy{width:min(27vw,170px);flex:none}
 .prompt{background:var(--card);border-radius:var(--radius);padding:14px 16px;flex:1;max-width:420px;text-align:center;
   display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 0 var(--card-edge),0 10px 20px rgba(120,80,40,.08)}
 .prompt .pic{font-size:clamp(54px,15vw,88px);line-height:1.05}
@@ -170,9 +170,9 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <span class="pill" aria-label="Total stars"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z" fill="#f7c531" stroke="#e0a91b" stroke-width="1.2" stroke-linejoin="round"/></svg> <span id="totalStars">0</span></span>
       <button class="icon-btn" id="muteBtn" aria-label="Sound on"></button>
     </div>
-    <h1 class="title">Capy Spells</h1>
+    <h1 class="title">Giraffe Spells</h1>
     <p class="subtitle">Practice for the spelling bee!</p>
-    <div class="scene-card" id="homeCapy" role="img" aria-label="Coco the capybara in a sunny meadow"></div>
+    <div class="scene-card" id="homeCapy" role="img" aria-label="Bely the giraffe in a sunny meadow"></div>
     <button class="start" id="startBtn"><span class="bee" aria-hidden="true">🐝</span><span class="lbl">Start practice</span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="progress-card">
@@ -180,7 +180,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <i class="bar"><i id="beeMeter"></i></i>
     </div>
     <div class="dress">
-      <h2>Dress up Coco</h2>
+      <h2>Dress up Bely</h2>
       <div class="accs" id="accs"></div>
     </div>
   </section>
@@ -302,7 +302,7 @@ var ACCS = [
 ];
 function accById(id){for(var i=0;i<ACCS.length;i++)if(ACCS[i].id===id)return ACCS[i];return ACCS[0]}
 
-var CHEERS = ["Yay! You did it!","Super speller!","Capy-tastic!","Wow, great job!","You're a star!","Perfect!","Hooray!"];
+var CHEERS = ["Yay! You did it!","Super speller!","Fantastic!","Wow, great job!","You're a star!","Perfect!","Hooray!"];
 var NUDGES = ["Almost! Try again","So close!","Keep going, you got this!","Green letters are right!"];
 
 /* ---------- storage (safe) ---------- */
@@ -318,8 +318,7 @@ var LOCK_SVG='<svg class="lock" viewBox="0 0 24 28" aria-hidden="true"><path d="
 var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function sceneHTML(bubbleText){
   var a=accById(state.acc);
-  return '<div class="scene-inner"><img class="bg" src="img/scene.jpg" alt="" draggable="false">'+
-    '<img class="acc" src="img/acc-'+a.id+'.png" alt="" draggable="false" style="left:'+a.x+'%;top:'+a.y+'%;width:'+a.w+'%">'+
+  return '<div class="scene-inner"><img class="bg" src="img/scene-'+a.id+'.jpg" alt="" draggable="false">'+
     (bubbleText?'<div class="bubble">'+bubbleText+'</div>':'')+'</div>';
 }
 /* ---------- sound ---------- */
@@ -515,7 +514,7 @@ function hint(){
   }
   if(!t)return;
   s.tile=t.id;s.locked=true;t.used=true;g.hinted=true;
-  sfx.pop(); say(need,0.8); $("msg").textContent="Coco helped with “"+need+"”";
+  sfx.pop(); say(need,0.8); $("msg").textContent="Bely helped with “"+need+"”";
   capyMood($("gameCapy"),"happy","jump"); renderBoard();
   if(g.slots.every(function(s){return s.tile!==null}))setTimeout(check,300);
 }
@@ -541,7 +540,7 @@ function endRound(){
   if(g.level===BEE)$("endText").textContent+=" 🐝 "+masteredCount()+"/50 bee words mastered"+(g.newMastered?" (+"+g.newMastered+" new!)":"")+".";
   var newly=ACCS.filter(function(a){return a.need>before&&a.need<=state.stars});
   var un=$("unlock");
-  if(newly.length){un.hidden=false;un.innerHTML='<img src="img/acc-'+newly[newly.length-1].id+'.png" alt="">New for Coco: '+newly.map(function(a){return a.name}).join(", ")+"!"}
+  if(newly.length){un.hidden=false;un.innerHTML='<img src="img/acc-'+newly[newly.length-1].id+'.png" alt="">New for Bely: '+newly.map(function(a){return a.name}).join(", ")+"!"}
   else{var nx=ACCS.find(function(a){return a.need>state.stars});
     if(nx){un.hidden=false;un.innerHTML='<img src="img/acc-'+nx.id+'.png" alt="">'+(nx.need-state.stars)+" more stars to unlock the "+nx.name.toLowerCase()}else un.hidden=true}
   $("springCapy").innerHTML=sceneHTML($("endTitle").textContent);
@@ -571,6 +570,7 @@ document.addEventListener("keydown",function(e){
   var t=g.tiles.find(function(t){return !t.used&&t.ch===k}); if(t)place(t.id);
 });
 updateMute(); renderCapys();
+ACCS.forEach(function(a){var i=new Image();i.src="img/scene-"+a.id+".jpg"});
 })();
 </script>
 </body>
