@@ -396,6 +396,7 @@ body.has-tabs .app{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .stk-info{width:100%;background:#fffaf0;border:2px solid #86ad66;border-radius:18px;padding:12px 14px;margin-top:14px;display:flex;flex-direction:column;gap:6px;color:#4a2a14}
 .stk-info b{font-size:19px}
 .chip.ok{background:#dde4c6;color:#3f6b2a}
+.acc-hint{margin:12px 0 0;text-align:center;color:#5a3a24;font-size:15px}
 /* end extras */
 .end-extra{margin-top:12px;display:grid;gap:10px}
 .end-extra .line{background:#f7f2df;border-radius:16px;padding:10px 14px;font-size:19px;font-weight:500}
@@ -590,6 +591,7 @@ body.has-tabs .app{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
     <div class="dress">
       
       <div class="accs" id="accs"></div>
+      <p class="acc-hint">Tap an outfit to put it on. Tap it again to take it off.</p>
     </div>
   </section>
 
@@ -772,7 +774,7 @@ function save(k,v){try{localStorage.setItem("capy:"+k,JSON.stringify(v))}catch(e
 var state = {stars:load("stars",0), acc:load("acc","orange"), muted:load("muted",false),
   stats:load("stats",null), days:load("days",[]), stickers:load("stickers",[]), today:load("today",{d:"",n:0}),
   goal:load("goal",10), beeDate:load("beeDate",""), list:load("list","bee"), custom:load("custom",[]), kidName:load("kidName",""), pics:load("pics",false)};
-if(!ACCS.some(function(a){return a.id===state.acc}))state.acc="orange";
+if(state.acc!=="none"&&!ACCS.some(function(a){return a.id===state.acc}))state.acc="orange";
 if(!state.stats){ // carry over progress from the first version (one perfect = mastered)
   state.stats={}; var oldM=load("mastered",{});
   Object.keys(oldM).forEach(function(w){state.stats[w]={r:2,x:0,s:2}}); save("stats",state.stats);
@@ -835,6 +837,7 @@ function poseGeo(pose){
   return {D:D,ang:ang,mx:(lx+rx)/2,my:(ly+ry)/2,nx:-Math.sin(ang),ny:Math.cos(ang),P:P};
 }
 function accLayerHTML(pose){
+  if(state.acc==="none")return '<div class="accl"></div>';
   var a=accById(state.acc), q=poseGeo(pose);
   var cx=q.mx+q.nx*a.py*q.D, cy=q.my+q.ny*a.py*q.D;
   var h='<div class="accl"><img class="acc" src="img/acc-'+a.id+'.png" alt="" draggable="false" style="left:'+(cx/ART_W*100).toFixed(2)+'%;top:'+
@@ -1053,18 +1056,20 @@ function renderAccs(){
     b.className="acc-btn"+(sel?" sel":"")+(locked?" locked":"");
     b.innerHTML='<img src="img/acc-'+a.id+'.png" alt="" draggable="false">'+(sel?'<span class="check">'+CHECK_SVG+'</span>':'')+
       (locked?LOCK_SVG+'<span class="need">'+STAR_SVG+a.need+'</span>':'');
-    b.setAttribute("aria-label",locked?(a.name+", locked, needs "+a.need+" stars"):(a.name+(sel?", wearing":"")));
+    b.setAttribute("aria-label",locked?(a.name+", locked, needs "+a.need+" stars"):(a.name+(sel?", wearing, tap to take off":"")));
     b.addEventListener("click",function(){
       if(locked){toast("Earn "+a.need+" stars to unlock!");sfx.back();return}
-      if(a.id===state.acc){capyMood($("homeCapy"),"happy","jump");return}
-      state.acc=a.id;save("acc",a.id);sfx.yay();homeLine="I love my "+a.name.toLowerCase()+"!";
+      var off=a.id===state.acc;   // tapping what she's wearing takes it off
+      state.acc=off?"none":a.id;save("acc",state.acc);
+      if(off)sfx.pop();else sfx.yay();
+      homeLine=off?"Let’s spell together!":"I love my "+a.name.toLowerCase()+"!";
       renderAccs();
       var card=$("dressCapy"), inner=card.querySelector(".scene-inner");
       woke=true;
       if(inner&&!RM){
         var pose="plain";
         setPose(card,pose,true);
-        var hp=headPoint(pose); sparkle(card,hp[0],hp[1],12); toast("Bely loves her "+a.name.toLowerCase()+"!");
+        var hp=headPoint(pose); sparkle(card,hp[0],hp[1],off?5:12); toast(off?"Outfit off":"Bely loves her "+a.name.toLowerCase()+"!");
         setTimeout(renderCapys,500);
       } else renderCapys();
     });
