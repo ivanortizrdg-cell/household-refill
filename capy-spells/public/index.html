@@ -980,7 +980,10 @@ function loadClip(name){
 }
 function stopVoice(){playToken++;if(curSrc){try{curSrc.stop()}catch(e){}curSrc=null}if(canSpeak)speechSynthesis.cancel()}
 function playClip(name,token){
-  return loadClip(name).then(function(buf){
+  // if the recording is slow to arrive, give up after 1.5 s so the device voice speaks instead of silence
+  var slow=new Promise(function(res){setTimeout(function(){res("slow")},1500)});
+  return Promise.race([loadClip(name),slow]).then(function(buf){
+    if(buf==="slow")return false;
     if(token!==playToken||state.muted)return false;
     if(!buf)return false;
     return new Promise(function(res){var c=audio(),src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);
@@ -996,7 +999,9 @@ function voiceSeq(names,fallbackText){
       return (i?wait(450):Promise.resolve()).then(function(){return playClip(n,tok)}).then(function(ok){if(!ok)missing=true})})},Promise.resolve())
     .then(function(){if(missing&&tok===playToken&&!state.muted)say(fallbackText,0.8)});
 }
-function preloadRound(){g.words.forEach(function(w){if(hasClip(w[0])){loadClip(w[0]);loadClip(w[0]+"-s")}})}
+/* load clips just ahead of time: the current word and the next two (not the whole list at once) */
+function preloadAhead(){if(!g)return;for(var i=g.i;i<Math.min(g.words.length,g.i+3);i++){var w=g.words[i][0];if(hasClip(w)){loadClip(w);loadClip(w+"-s")}}}
+function preloadRound(){preloadAhead()}
 /* iOS only lets the page talk after a tap: say a silent word during the tap so later speech works */
 function unlockSpeech(){if(!canSpeak||unlockSpeech.done)return;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u);unlockSpeech.done=true}catch(e){}}
 
@@ -1175,6 +1180,7 @@ function nextWord(){
     renderBoard();
   }
   stopTimer();
+  preloadAhead();
   setTimeout(function(){if(g&&!g.done){speakWord();if(g.mode==="mock")startTimer()}},350);
 }
 function renderTopInfo(){
