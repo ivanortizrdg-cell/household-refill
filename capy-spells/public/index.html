@@ -96,16 +96,19 @@ button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
 .speech{position:relative;background:#fff;border-radius:18px;padding:10px 18px;font-size:clamp(18px,4.6vw,22px);
   font-weight:500;box-shadow:0 3px 0 rgba(74,52,36,.08);text-align:center;max-width:92%}
 .speech::after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
-.levels{display:grid;gap:14px;width:100%;margin-top:20px;grid-template-columns:1fr}
-@media (min-width:640px){.levels{grid-template-columns:repeat(3,1fr)}}
+.levels{display:grid;gap:14px;width:100%;max-width:560px;margin-top:20px;grid-template-columns:1fr}
+
 .level{background:var(--card);border-radius:var(--radius);padding:16px 18px;text-align:left;display:flex;align-items:center;gap:14px;
   box-shadow:0 6px 0 var(--lv-edge,#e3cdb5);border:3px solid var(--lv-edge,#e3cdb5);min-height:84px;transition:transform .1s}
 .level:active{transform:translateY(4px);box-shadow:0 2px 0 var(--lv-edge,#e3cdb5)}
 @media (min-width:640px){.level{flex-direction:column;text-align:center;padding:20px 14px}}
 .level .emo{font-size:40px;line-height:1}
 .level b{display:block;font-size:24px;font-weight:600}
-.level span{display:block;color:var(--ink-soft);font-size:17px}
-.lv1{--lv-edge:#b6e3a3}.lv2{--lv-edge:#9fd6f2}.lv3{--lv-edge:#ffc98a}
+.level span{display:block;color:var(--ink-soft);font-size:17px}.level span span{display:inline}
+.lv1{--lv-edge:#b6e3a3}.lvbee{--lv-edge:#ffd84d;background:#fffbe6}
+@media (min-width:640px){.lvbee{grid-column:1/-1;flex-direction:row;text-align:left;padding:18px 22px}.lvbee .emo{font-size:52px}}
+.lvbee>div{flex:1}.meter{display:block;height:10px;background:#f3e6b8;border-radius:999px;margin-top:8px;overflow:hidden}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc928,#ffa53d);border-radius:999px}.lv2{--lv-edge:#9fd6f2}.lv3{--lv-edge:#ffc98a}
 .dress{margin-top:22px;width:100%;background:rgba(255,255,255,.7);border-radius:var(--radius);padding:14px}
 .dress h2{margin:0 0 10px;font-size:20px;font-weight:600;text-align:center}
 .accs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -191,13 +194,12 @@ button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
       <button class="icon-btn" id="muteBtn" aria-label="Sound on">🔊</button>
     </div>
     <h1 class="title">Capy Spells</h1>
-    <p class="subtitle">Listen, then spell the word!</p>
+    <p class="subtitle">Practice for the spelling bee!</p>
     <div class="speech" id="homeSpeech">Hi! I'm Coco the capybara 🍊</div>
     <div class="home-capy bob" id="homeCapy"></div>
     <div class="levels">
-      <button class="level lv1" data-level="0"><span class="emo">🌱</span><div><b>Sprout</b><span>Short words</span></div></button>
-      <button class="level lv2" data-level="1"><span class="emo">💦</span><div><b>Splash</b><span>Medium words</span></div></button>
-      <button class="level lv3" data-level="2"><span class="emo">♨️</span><div><b>Hot Spring</b><span>Tricky words</span></div></button>
+      <button class="level lvbee" data-level="0"><span class="emo">🐝</span><div><b>Start practice</b><span>3rd grade list · <span id="beeCount">0</span>/50 mastered</span>
+        <i class="meter"><i id="beeMeter"></i></i></div></button>
     </div>
     <div class="dress">
       <h2>Dress up Coco</h2>
@@ -255,45 +257,62 @@ button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
 
 /* ---------- words ---------- */
 var LEVELS = [
-  [ // Sprout
-    ["cat","🐱","The cat is taking a nap."],["dog","🐶","My dog likes to run."],["sun","☀️","The sun is hot today."],
-    ["hat","👒","She wore a big hat."],["bus","🚌","We ride the bus to school."],["cup","🥤","Fill the cup with water."],
-    ["fish","🐟","A fish swims in the pond."],["frog","🐸","The frog can jump high."],["duck","🦆","The duck says quack."],
-    ["cake","🎂","We ate cake at the party."],["bed","🛏️","It is time for bed."],["pig","🐷","The pig rolls in the mud."],
-    ["egg","🥚","I had an egg for breakfast."],["star","⭐","I saw a star in the sky."],["tree","🌳","A bird sat in the tree."],
-    ["moon","🌙","The moon is bright tonight."],["ship","🚢","The ship sails on the sea."],["milk","🥛","I drink milk with lunch."],
-    ["book","📖","Let's read a book."],["bee","🐝","The bee makes honey."],["fox","🦊","The fox has a fluffy tail."],
-    ["owl","🦉","The owl is awake at night."],["car","🚗","Dad drives the car."],["kite","🪁","My kite flies so high."],
-    ["rain","🌧️","Rain makes puddles."],["ring","💍","She has a shiny ring."],["boat","⛵","The boat floats on the lake."],
-    ["bug","🐞","A little bug is on the leaf."],["corn","🌽","We grow corn on the farm."],["snow","❄️","Snow is cold and white."]
-  ],
-  [ // Splash
-    ["apple","🍎","An apple a day is yummy."],["horse","🐴","The horse runs fast."],["train","🚆","The train goes choo choo."],
-    ["house","🏠","My house has a red door."],["snake","🐍","The snake goes hiss."],["clock","⏰","The clock says it is noon."],
-    ["bread","🍞","I like bread with jam."],["plant","🪴","Water the plant every day."],["chair","🪑","Please sit on the chair."],
-    ["cloud","☁️","That cloud looks like a bunny."],["tiger","🐯","The tiger has orange stripes."],["zebra","🦓","A zebra has black and white stripes."],
-    ["pizza","🍕","We had pizza for dinner."],["smile","😊","Your smile makes me happy."],["sheep","🐑","The sheep has soft wool."],
-    ["whale","🐋","A whale is very big."],["snail","🐌","The snail is very slow."],["carrot","🥕","Bunnies love to eat a carrot."],
-    ["rabbit","🐰","The rabbit hops in the grass."],["turtle","🐢","The turtle hides in its shell."],["flower","🌸","I picked a flower for Mom."],
-    ["pencil","✏️","I write with a pencil."],["rocket","🚀","The rocket flies to space."],["monkey","🐒","The monkey swings in the tree."],
-    ["spider","🕷️","A spider spins a web."],["orange","🍊","Capybaras love an orange."],["banana","🍌","A banana is yellow."],
-    ["castle","🏰","The king lives in a castle."],["school","🏫","I learn at school."],["garden","🌻","We plant seeds in the garden."]
-  ],
-  [ // Hot Spring
-    ["friend","🤝","You are my best friend."],["because","🤔","I smiled because I was happy."],["people","👨‍👩‍👧","Many people came to the park."],
-    ["elephant","🐘","The elephant has a long trunk."],["dinosaur","🦕","A dinosaur lived long ago."],["rainbow","🌈","A rainbow has many colors."],
-    ["penguin","🐧","A penguin cannot fly."],["octopus","🐙","An octopus has eight arms."],["butterfly","🦋","A butterfly has pretty wings."],
-    ["chicken","🐔","The chicken laid an egg."],["birthday","🥳","Today is my birthday."],["giraffe","🦒","A giraffe has a long neck."],
-    ["sandwich","🥪","I packed a sandwich for lunch."],["umbrella","☂️","Take an umbrella when it rains."],["mountain","⛰️","We climbed up the mountain."],
-    ["squirrel","🐿️","The squirrel hides nuts."],["laugh","😂","Funny jokes make me laugh."],["island","🏝️","We sailed to an island."],
-    ["kitchen","🍳","Mom cooks in the kitchen."],["library","📚","I borrow books from the library."],["pumpkin","🎃","We carved a pumpkin."],
-    ["unicorn","🦄","A unicorn has one horn."],["popcorn","🍿","We ate popcorn at the movie."],["treasure","💰","The pirate found treasure."],
-    ["beautiful","🌺","What a beautiful day."],["strawberry","🍓","A strawberry is red and sweet."],["vegetable","🥦","Broccoli is a green vegetable."],
-    ["thought","💭","I thought about my dog."],["climb","🧗","I like to climb trees."],["knight","🛡️","The knight rode a horse."]
+  [ // Spelling Bee: 2026-2027 One Bee third grade list
+    ["illness","🤒","Rest helps you get over an illness."],
+    ["lead","🦮","The guide dog will lead the way."],
+    ["groan","😩","I heard Dad groan when he saw the mess."],
+    ["sloth","🦥","A sloth moves very slowly."],
+    ["knit","🧶","Grandma likes to knit warm scarves."],
+    ["cloak","🧙","The wizard wore a long cloak."],
+    ["parade","🎺","We waved at the floats in the parade."],
+    ["whistle","📣","The coach blew her whistle."],
+    ["total","➕","The total of two and three is five."],
+    ["indoors","🏠","We played indoors because it rained."],
+    ["trouble","😬","The puppy got into trouble."],
+    ["relax","🛀","Capybaras love to relax in warm water."],
+    ["finish","🏁","She ran fast to the finish line."],
+    ["holiday","🎄","Our favorite holiday is coming soon."],
+    ["safety","⛑️","Wear a helmet for safety."],
+    ["stout","🫖","I'm a little teapot, short and stout."],
+    ["spiders","🕷️","Spiders have eight legs."],
+    ["entire","🍕","He ate the entire pizza!"],
+    ["library","📚","I borrow books from the library."],
+    ["guide","🧭","The guide showed us the trail."],
+    ["hospital","🏥","The doctor works at the hospital."],
+    ["mustard","🌭","I put mustard on my hot dog."],
+    ["company","👋","We have company coming for dinner."],
+    ["ginger","🫚","Ginger makes cookies taste spicy."],
+    ["narrow","↔️","The path was very narrow."],
+    ["medium","🥤","I would like a medium drink, please."],
+    ["pennies","🪙","I saved ten pennies in my jar."],
+    ["hiking","🥾","We went hiking up the hill."],
+    ["foolish","🤪","It was foolish to forget my coat."],
+    ["afraid","😨","Do not be afraid of the dark."],
+    ["remember","🧠","Remember to brush your teeth."],
+    ["result","🏆","The result of the game was a tie."],
+    ["charming","🤴","The prince was very charming."],
+    ["source","☀️","The sun is a source of light."],
+    ["pearls","🦪","The necklace was made of pearls."],
+    ["tangy","🍋","Lemonade tastes tangy."],
+    ["beasts","🦁","The wild beasts roamed the jungle."],
+    ["shivering","🥶","I was shivering in the snow."],
+    ["barge","🚢","A barge carried logs down the river."],
+    ["grumpily","😠","He grumpily got out of bed."],
+    ["smoothly","⛸️","The skater glided smoothly on the ice."],
+    ["cottage","🏡","We stayed in a little cottage."],
+    ["humble","🙇","She stayed humble after she won."],
+    ["seventy","🎂","My grandpa is seventy years old."],
+    ["dangle","🐒","The monkey likes to dangle from a branch."],
+    ["distance","🔭","I can see mountains in the distance."],
+    ["breeze","🍃","A cool breeze blew through the trees."],
+    ["soared","🦅","The eagle soared high in the sky."],
+    ["frazzled","😵‍💫","Mom felt frazzled after a busy day."],
+    ["bamboo","🎋","Pandas love to eat bamboo."]
   ]
 ];
-var ROUND = 8;
-var EXTRA = [2,3,3];
+var ROUNDS=[10];
+var BEE=0, ROUND=10;
+var EXTRA = [3];
 
 var ACCS = [
   {id:"yuzu",  emo:"🍊", need:0,  name:"Orange"},
@@ -310,7 +329,8 @@ var NUDGES = ["Almost! Try again","So close!","Keep going, you got this!","Green
 /* ---------- storage (safe) ---------- */
 function load(k,d){try{var v=localStorage.getItem("capy:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function save(k,v){try{localStorage.setItem("capy:"+k,JSON.stringify(v))}catch(e){}}
-var state = {stars:load("stars",0), acc:load("acc","yuzu"), muted:load("muted",false)};
+var state = {stars:load("stars",0), acc:load("acc","yuzu"), muted:load("muted",false), mastered:load("mastered",{})};
+function masteredCount(){return LEVELS[BEE].filter(function(w){return state.mastered[w[0]]}).length}
 
 /* ---------- capybara svg ---------- */
 function capySVG(extraClass){
@@ -414,6 +434,7 @@ function renderCapys(){
   $("homeCapy").innerHTML=capySVG("happy");
   $("gameCapy").innerHTML=capySVG();
   $("totalStars").textContent=state.stars;
+  var mc=masteredCount(); $("beeCount").textContent=mc; $("beeMeter").style.width=(mc/50*100)+"%";
   renderAccs();
 }
 function renderAccs(){
@@ -437,8 +458,11 @@ function updateMute(){var b=$("muteBtn");b.textContent=state.muted?"🔇":"🔊"
 var g=null;
 function startRound(level){
   audio();
-  var words=shuffle(LEVELS[level]).slice(0,ROUND);
-  g={level:level,words:words,i:0,roundStars:0,perfect:0};
+  ROUND=ROUNDS[level];
+  var all=shuffle(LEVELS[level]);
+  var words=all.filter(function(w){return !state.mastered[w[0]]}).concat(all.filter(function(w){return state.mastered[w[0]]})).slice(0,ROUND);
+  words=shuffle(words);
+  g={level:level,words:words,i:0,roundStars:0,perfect:0,newMastered:0};
   $("roundStars").textContent="0";
   show("game"); nextWord();
 }
@@ -451,6 +475,7 @@ function nextWord(){
   g.slots=g.word.split("").map(function(){return{tile:null,locked:false}});
   $("pic").textContent=g.emoji;
   $("msg").textContent=canSpeak?"Listen and spell the word":"Spell the word for the picture";
+  if(g.level===BEE&&state.mastered[g.word])$("msg").textContent="Review word — you know this one!";
   $("progressBar").style.width=(g.i/ROUND*100)+"%";
   $("gameCapy").innerHTML=capySVG();
   renderBoard();
@@ -524,7 +549,8 @@ function hint(){
   if(g.slots.every(function(s){return s.tile!==null}))setTimeout(check,300);
 }
 function win(){
-  g.done=true; var earned=(g.mistakes===0&&!g.hinted)?2:1; if(earned===2)g.perfect++;
+  g.done=true; var earned=(g.mistakes===0&&!g.hinted)?2:1; if(earned===2){g.perfect++;
+    if(!state.mastered[g.word]){state.mastered[g.word]=1;save("mastered",state.mastered);if(g.level===BEE)g.newMastered++}}
   g.roundStars+=earned; $("roundStars").textContent=g.roundStars;
   renderBoard(); sfx.yay(); confetti(18);
   capyMood($("gameCapy"),"happy","jump");
@@ -541,6 +567,7 @@ function endRound(){
   $("endTitle").textContent=r>=.85?"Super speller!":r>=.6?"Great job!":"Nice work!";
   $("endStars").textContent=r>=.85?"⭐⭐⭐":r>=.6?"⭐⭐":"⭐";
   $("endText").textContent="You earned "+g.roundStars+" stars!"+(g.perfect?" "+g.perfect+" perfect "+(g.perfect===1?"word":"words")+" 🎯":"");
+  if(g.level===BEE)$("endText").textContent+=" 🐝 "+masteredCount()+"/50 bee words mastered"+(g.newMastered?" (+"+g.newMastered+" new!)":"")+".";
   var newly=ACCS.filter(function(a){return a.need>before&&a.need<=state.stars});
   var un=$("unlock");
   if(newly.length){un.hidden=false;un.textContent="New for Coco: "+newly.map(function(a){return a.emo+" "+a.name}).join(", ")+"!"}
