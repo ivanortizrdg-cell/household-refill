@@ -608,11 +608,11 @@ function setPose(card,pose,force){
   else setTimeout(function(){olds.forEach(function(o){o.remove()})},460);
 }
 var POSE_PRELOAD=["plain","sleepy","thinking","cheer","oops"];
-/* optional AI video loop for the home scene (plain pose); empty = off. Falls back to the still picture. */
+/* optional AI video loop for the sleepy home scene; empty = off. Falls back to the still picture. */
 var HOME_VIDEO="";
 function videoHTML(pose){
-  if(!HOME_VIDEO||RM||pose!=="plain")return "";
-  return '<video class="bg vid" src="'+HOME_VIDEO+'" poster="img/bely-plain.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" onerror="this.remove()"></video>';
+  if(!HOME_VIDEO||RM||pose!=="sleepy")return "";
+  return '<video class="bg vid" src="'+HOME_VIDEO+'" poster="img/bely-sleepy.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" onerror="this.remove()"></video>';
 }
 /* small burst of sparkles inside a scene card, at x%/y% of the card */
 function sparkle(card,x,y,n){
