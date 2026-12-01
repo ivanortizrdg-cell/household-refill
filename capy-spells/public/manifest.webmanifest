@@ -1,6 +1,6 @@
 {
-  "name": "Giraffe Spells",
-  "short_name": "Giraffe Spells",
+  "name": "Bely's Spelling Bee",
+  "short_name": "Bely's Bee",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",

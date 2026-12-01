@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Giraffe Spells">
+<meta name="apple-mobile-web-app-title" content="Bely's Bee">
 <meta name="format-detection" content="telephone=no">
-<title>Giraffe Spells</title>
+<title>Bely's Spelling Bee</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -74,7 +74,8 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
 @keyframes wobble{0%,100%{transform:none}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
 
 /* home */
-.title{font-size:clamp(50px,14vw,84px);font-weight:700;margin:4px 0 0;line-height:1;letter-spacing:-.5px;color:var(--title);
+.title .tw{white-space:nowrap;display:inline-block}
+.title{text-align:center;font-size:clamp(44px,12.4vw,80px);font-weight:700;margin:4px 0 0;line-height:1;letter-spacing:-.5px;color:var(--title);
   text-shadow:0 3px 0 rgba(255,255,255,.9)}
 .subtitle{font-size:clamp(19px,5vw,25px);font-weight:500;color:var(--ink);margin:10px 0 18px;text-align:center}
 .start{width:100%;margin-top:20px;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 16px;border-radius:30px;
@@ -348,14 +349,14 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
       <span class="pill" aria-label="Total stars"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z" fill="#f7c531" stroke="#e0a91b" stroke-width="1.2" stroke-linejoin="round"/></svg> <span id="totalStars">0</span></span>
       <button class="icon-btn" id="muteBtn" aria-label="Sound on"></button>
     </div>
-    <h1 class="title">Giraffe Spells</h1>
-    <p class="subtitle">Practice for the spelling bee!</p>
+    <h1 class="title">Bely’s Spelling Bee</h1>
+    <p class="subtitle">Get ready for the big day with Bely!</p>
     <div class="scene-card" id="homeCapy" role="img" aria-label="Bely the giraffe in a sunny meadow"></div>
-    <button class="start" id="startBtn"><span class="bee" aria-hidden="true">🐝</span><span class="lbl">Start practice</span>
+    <button class="start" id="startBtn"><span class="bee" aria-hidden="true">🧩</span><span class="lbl">Build It<span class="sub">Learn each word with letter tiles</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="start alt" id="beeBtn"><span class="bee" aria-hidden="true">🎤</span><span class="lbl">Bee Mode<span class="sub">Spell from memory, like the real bee</span></span>
+    <button class="start alt" id="beeBtn"><span class="bee" aria-hidden="true">⌨️</span><span class="lbl">Spell It<span class="sub">Type it from memory, no tiles</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="start alt" id="mockBtn"><span class="bee" aria-hidden="true">🏆</span><span class="lbl">Mock Bee<span class="sub" id="mockSub">3 hearts · real bee rules</span></span>
+    <button class="start alt" id="mockBtn"><span class="bee" aria-hidden="true">🏆</span><span class="lbl">Bee Challenge<span class="sub" id="mockSub">3 hearts · real spelling bee rules</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="countdown" id="countdown" hidden></div>
     <div class="progress-card">
@@ -463,7 +464,7 @@ button:focus-visible{outline:4px solid var(--orange2);outline-offset:3px}
         <h3>Spelling bee</h3>
         <div class="field"><label for="kidName">Speller’s name (for the certificate)</label><input id="kidName" maxlength="24" autocomplete="off" placeholder="First name"></div>
         <div class="field"><label for="beeDate">Bee date</label><input type="date" id="beeDate"></div>
-        <div class="field"><label for="picsChk">Show picture clues in Bee Mode</label><input type="checkbox" id="picsChk" class="chk"></div>
+        <div class="field"><label for="picsChk">Show picture clues in Spell It</label><input type="checkbox" id="picsChk" class="chk"></div>
         <div class="field"><label for="goalSel">Words per day for a sticker</label>
           <select id="goalSel"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
       </div>
@@ -794,7 +795,7 @@ function renderCapys(){
   $("todayMeter").style.width=Math.min(100,n/state.goal*100)+"%";
   var sk=streak(), gotToday=state.stickers.some(function(x){return x.d===dayStr()});
   $("streakTxt").textContent=gotToday?("🔥 "+sk+"-day streak · sticker earned!"):sk?("🔥 "+sk+"-day streak"):"Practice today to start a streak!";
-  var mb=load("mockBest",0); $("mockSub").textContent=mb?("3 hearts · your best: "+mb+(mb===1?" word":" words")):"3 hearts · real bee rules";
+  var mb=load("mockBest",0); $("mockSub").textContent=mb?("3 hearts · your best: "+mb+(mb===1?" word":" words")):"3 hearts · real spelling bee rules";
   renderCountdown(); renderAccs();
 }
 function renderCountdown(){
@@ -1134,12 +1135,12 @@ function endRound(){
     var allDone=g.strikes<3;
     var who=state.kidName||"Our speller";
     if(g.score===0){
-      $("endTitle").textContent="Mock Bee Practice";$("endStars").textContent="🌱";
-      $("endText").textContent=who+" practiced at the Giraffe Spells Mock Bee on "+shortDate(dayStr())+". Every champion starts somewhere. Let’s fix these words and try again!";
+      $("endTitle").textContent="Bee Challenge Practice";$("endStars").textContent="🌱";
+      $("endText").textContent=who+" practiced at Bely’s Spelling Bee on "+shortDate(dayStr())+". Every champion starts somewhere. Let’s fix these words and try again!";
     } else {
-      $("endTitle").textContent=allDone?"Spelling Bee Champion!":"Mock Bee Certificate";
+      $("endTitle").textContent=allDone?"Spelling Bee Champion!":"Spelling Bee Certificate";
       $("endStars").textContent="🏆";
-      $("endText").textContent=who+" spelled "+g.score+(g.score===1?" word":" words")+" correctly at the Giraffe Spells Mock Bee on "+shortDate(dayStr())+"."+
+      $("endText").textContent=who+" spelled "+g.score+(g.score===1?" word":" words")+" correctly at Bely’s Spelling Bee Challenge on "+shortDate(dayStr())+"."+
         (allDone?" Every word on the list!":"");
     }
   } else {
@@ -1173,7 +1174,7 @@ function endRound(){
   $("endExtra").innerHTML=extra;
   var pm=$("practiceMissed"); if(pm){var missedWords=g.pool.filter(function(w){return g.missed.indexOf(w[0])>-1});
     pm.addEventListener("click",function(){startRound("bee",false,missedWords)})}
-  $("againBtn").textContent=mock?"Try the Mock Bee again":"Play again";
+  $("againBtn").textContent=mock?"Try the Bee Challenge again":"Play again";
   $("springCapy").innerHTML=sceneHTML(mock?(g.score+(g.score===1?" word!":" words!")):$("endTitle").textContent,"cheer");
   show("end"); sfx.win(); confetti(g.newSticker||mock?60:40);
   renderCapys();
@@ -1215,7 +1216,7 @@ $("beeBtn").addEventListener("click",function(){startRound("bee")});
 $("mockBtn").addEventListener("click",function(){startRound("mock")});
 $("beeFix").addEventListener("click",startFix);
 $("beeRestart").addEventListener("click",function(){if(!g||g.done)return;g.typed="";g.restartUsed=true;sfx.back();$("msg").textContent="Starting over. Take your time!";renderBee()});
-$("picsChk").addEventListener("change",function(){state.pics=this.checked;save("pics",state.pics);toast(state.pics?"Picture clues on in Bee Mode":"Picture clues off, like the real bee")});
+$("picsChk").addEventListener("change",function(){state.pics=this.checked;save("pics",state.pics);toast(state.pics?"Picture clues on in Spell It":"Picture clues off, like the real bee")});
 $("kidName").addEventListener("change",function(){state.kidName=this.value.trim().slice(0,24);save("kidName",state.kidName);toast(state.kidName?"Name saved":"Name cleared")});
 $("trickyBtn").addEventListener("click",function(){startRound("tiles",true)});
 $("stickersBtn").addEventListener("click",openStickers);
@@ -1290,7 +1291,11 @@ document.addEventListener("keydown",function(e){
 buildKb(); updateMute(); renderCapys();
 (function(){var t=document.querySelector("#home .title"), txt=t.textContent;
   t.setAttribute("aria-label",txt);
-  t.innerHTML=txt.split("").map(function(c,i){return '<span class="ch" aria-hidden="true" style="--i:'+i+'">'+(c===" "?" ":esc(c))+'</span>'}).join("");
+  var k=0; // letters animate one by one, but each word stays together so it never breaks mid-word
+  var parts=txt.split(" "), groups=parts.length>2?[parts[0],parts.slice(1).join(" ")]:parts; // "Bely's" / "Spelling Bee"
+  t.innerHTML=groups.map(function(word){
+    return '<span class="tw">'+word.split("").map(function(c){return '<span class="ch" aria-hidden="true" style="--i:'+(k++)+'">'+(c===" "?" ":esc(c))+'</span>'}).join("")+'</span>';
+  }).join(" ");
   t.addEventListener("click",function(){t.querySelectorAll(".ch").forEach(function(c){c.style.animation="none";void c.offsetWidth;c.style.animation=""});sfx.pop()});
 })();
 POSE_PRELOAD.forEach(function(n){var i=new Image();i.src="img/bely-"+n+".jpg"});
